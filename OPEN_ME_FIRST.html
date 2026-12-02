@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onboarding Softlab</title>
+  <style>
+    :root {
+      --ink: #071b4d;
+      --muted: #52657e;
+      --line: #d9e4f1;
+      --soft: #f6f9fd;
+      --panel: #ffffff;
+      --blue: #1b66d8;
+      --teal: #1aa3a3;
+      --green: #2f9e44;
+      --yellow: #b88200;
+      --red: #cf2435;
+      --violet: #6f42c1;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8fc 100%);
+      color: var(--ink);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 28px clamp(18px, 4vw, 56px);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 26px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 1100px;
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      max-width: 900px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 24px);
+      line-height: 1.42;
+    }
+
+    .quick-card,
+    .panel,
+    .route,
+    .step,
+    .artifact {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 30px rgba(18, 54, 94, 0.08);
+    }
+
+    .quick-card {
+      padding: 22px;
+    }
+
+    .quick-card h2,
+    .panel h2,
+    .route h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .quick-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 130px;
+      padding: 18px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+      transform: translateY(-50%);
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .step:nth-child(2) .num { background: #1771d0; }
+    .step:nth-child(3) .num { background: var(--teal); }
+    .step:nth-child(4) .num { background: #168a57; }
+    .step:nth-child(5) .num { background: #6fac34; }
+    .step:nth-child(6) .num { background: #5f9c1a; }
+
+    .step b {
+      font-size: 20px;
+    }
+
+    .step span {
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.8fr) minmax(0, 1.2fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel,
+    .route {
+      padding: 22px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-weight: 800;
+    }
+
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #bdd0e8;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button,
+    a.button {
+      min-height: 44px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font: 800 15px Inter, Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button.secondary,
+    a.secondary {
+      background: #eef5ff;
+      color: var(--blue);
+      border: 1px solid #bdd0e8;
+    }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .artifact {
+      padding: 16px;
+      min-height: 112px;
+    }
+
+    .artifact b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+    }
+
+    .artifact span,
+    .route p,
+    .route li {
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #eef7ff;
+      color: #1455a6;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #062f62;
+      color: white;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .version-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eef7ff;
+      color: #1455a6;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .quickstart {
+      margin-bottom: 20px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 30px rgba(18, 54, 94, 0.08);
+    }
+
+    .quickstart h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .quickstart > p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .qs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .qs-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .qs-card > b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+    }
+
+    .qs-card p b {
+      color: var(--ink);
+    }
+
+    .qs-card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .qs-card code {
+      display: block;
+      padding: 10px;
+      border-radius: 6px;
+      background: #0b2747;
+      color: #d7e8ff;
+      font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 1080px) {
+      .qs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .file-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #f1f6fd;
+      border: 1px solid #d9e4f1;
+      color: #1455a6;
+      font: 600 13px ui-monospace, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .prompt-box {
+      margin: 10px 0 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #0b2747;
+      color: #d7e8ff;
+      font: 500 14px/1.55 ui-monospace, Consolas, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .copy-status {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .copy-status.show {
+      opacity: 1;
+    }
+
+    .route.flash {
+      animation: routeFlash 0.7s ease;
+    }
+
+    @keyframes routeFlash {
+      0% { box-shadow: 0 0 0 4px rgba(27, 102, 216, 0.45); }
+      100% { box-shadow: 0 12px 30px rgba(18, 54, 94, 0.08); }
+    }
+
+    @media (max-width: 1080px) {
+      header,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .step:nth-child(3)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .flow,
+      .route-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step::after {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <section>
+        <span class="version-tag">v1.0.0 &middot; SDD &middot; agnostico de stack</span>
+        <h1>Bienvenido al Softlab</h1>
+        <p class="subtitle">Desarrollo guiado por especificacion (SDD) para cualquier stack: .NET, Next.js, Python, Android, MAUI y mas. La especificacion (CP2) es el contrato; la IA te asiste en cada checkpoint sin inventar APIs ni datos.</p>
+      </section>
+      <aside class="quick-card">
+        <h2>Primera accion</h2>
+        <p>Responde dos preguntas: de que area eres y que IDE o copilot usas. Con eso veras tu camino recomendado. Si ya quieres instalarlo y trabajar, sigue la guia <b>docs/quick-start.md</b>.</p>
+      </aside>
+    </header>
+
+    <section class="flow" aria-label="Flujo Softlab">
+      <article class="step"><span class="num">1</span><b>Entrada</b><span>Ticket, texto, archivos, reunion o contexto de datos.</span></article>
+      <article class="step"><span class="num">2</span><b>IA guia</b><span>Ordena hechos, supuestos, faltantes y riesgos.</span></article>
+      <article class="step"><span class="num">3</span><b>Requerimiento</b><span>Problema, usuarios, valor, criterios y NFR.</span></article>
+      <article class="step"><span class="num">4</span><b>Diseno y plan</b><span>Solucion, tareas, responsables y ADRs.</span></article>
+      <article class="step"><span class="num">5</span><b>Validacion</b><span>QA, seguridad, evidencia y TRUST 5.</span></article>
+      <article class="step"><span class="num">6</span><b>Entrega</b><span>Decision, memoria, aprendizaje y cierre.</span></article>
+    </section>
+
+    <section class="quickstart" aria-label="Arranque rapido">
+      <h2>Arrancar ya (3 pasos)</h2>
+      <p>Guia completa con escenarios, tabla de gates y errores comunes en <b>docs/quick-start.md</b>. Con PowerShell 7 usa <code style="display:inline;padding:2px 6px;">pwsh -File install/&lt;script&gt;.ps1</code>; en macOS/Linux tambien puedes usar los <b>.sh</b> equivalentes.</p>
+      <div class="qs-grid">
+        <article class="qs-card">
+          <b>1. Instala en tu repo</b>
+          <p>Copia gobierno, plantillas y adaptadores de IA a tu proyecto real. Con CI incluido.</p>
+          <code>install/install-into-project.ps1
+  -Target "D:\tu-proyecto" -WithCi</code>
+        </article>
+        <article class="qs-card">
+          <b>2. Declara tu stack</b>
+          <p>Edita <b>team-bootstrap/project-profile.local.yml</b>: capas activas, <b>runtime</b> por capa y comandos de <b>verification</b> (build/test). O usa el wizard.</p>
+          <code>install/bootstrap-project.ps1</code>
+        </article>
+        <article class="qs-card">
+          <b>3. Primera feature SDD</b>
+          <p>Crea la estructura CP0-CP5 y deja que la IA te guie checkpoint por checkpoint. Sin codigo antes de la SPEC aprobada.</p>
+          <code>install/scaffold-feature.ps1
+  -Slug mi-primera-feature</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="quickstart" aria-label="Skills de IA opcionales">
+      <h2>Skills de IA opcionales (potencian a tu copilot)</h2>
+      <p>Herramientas open-source de terceros que complementan el ciclo; cada desarrollador decide si las usa. <b>No sustituyen los gates del marco.</b> Detalle, precauciones y criterio de adopcion en <b>docs/optional-ai-tooling.md</b>.</p>
+      <div class="qs-grid">
+        <article class="qs-card">
+          <b>Graphify &middot; grafo del repo</b>
+          <p><b>Ayuda en CP0-CP1 y CP3:</b> entiende repos grandes o legados y llena <b>Repo Paths</b> con rutas reales (la IA deja de inventar APIs). <b>Evitala si</b> tu repo es trivial.</p>
+          <code>pip install graphifyy
+graphify .
+graphify cursor install</code>
+        </article>
+        <article class="qs-card">
+          <b>Engram &middot; memoria del agente</b>
+          <p><b>Ayuda en CP5 y continuidad:</b> recuerda decisiones y contexto entre sesiones (SQLite local). <b>Evitala si</b> no vas a revisar que guarda en proyectos con datos sensibles.</p>
+          <code>claude plugin marketplace add
+  Gentleman-Programming/engram
+claude plugin install engram</code>
+        </article>
+        <article class="qs-card">
+          <b>Caveman &middot; menos tokens</b>
+          <p><b>Ayuda en costo:</b> respuestas concisas (~70% menos tokens de salida). <b>Evitala al redactar artefactos</b> (SRS/SPEC/ADR): la documentacion del ciclo debe ser clara, no telegrafica.</p>
+          <code>npx skills add
+  JuliusBrussee/caveman -a cursor</code>
+        </article>
+        <article class="qs-card">
+          <b>UI/UX Pro Max &middot; diseno</b>
+          <p><b>Ayuda en capa frontend (CP2-CP3):</b> estilos, paletas, tipografia, accesibilidad y design systems razonados — la IA deja de disenar por intuicion. <b>Evitala si</b> tu organizacion ya impone su design system.</p>
+          <code>npm install -g uipro-cli
+uipro init --ai cursor</code>
+        </article>
+        <article class="qs-card">
+          <b>SuperClaude &middot; comandos y personas</b>
+          <p><b>Ayuda en flujo (Claude Code):</b> comandos /analyze, /implement, /test y personas por dominio. <b>Evitala si</b> trabajas en Cursor: los agentes del paquete ya cubren los roles.</p>
+          <code>pipx install SuperClaude
+SuperClaude install</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel">
+        <h2>Configura tu onboarding</h2>
+        <label for="area">Area</label>
+        <select id="area">
+          <option value="product">Producto</option>
+          <option value="backend">Backend</option>
+          <option value="frontend">Frontend</option>
+          <option value="android">Android</option>
+          <option value="ios">iOS</option>
+          <option value="maui">MAUI</option>
+          <option value="qa">QA</option>
+          <option value="security">Seguridad</option>
+          <option value="devops">DevOps</option>
+          <option value="data">Datos</option>
+          <option value="tech-writer">Documentacion tecnica</option>
+          <option value="leadership">Liderazgo tecnico</option>
+        </select>
+
+        <label for="ide">IDE o copilot</label>
+        <select id="ide">
+          <option value="cursor">Cursor</option>
+          <option value="antigravity">Antigravity</option>
+          <option value="vscode">VS Code</option>
+          <option value="android-studio">Android Studio</option>
+          <option value="visual-studio">Visual Studio</option>
+          <option value="jetbrains">JetBrains</option>
+          <option value="claude-code">Claude Code</option>
+          <option value="github-copilot">GitHub Copilot</option>
+          <option value="gemini-cli">Gemini CLI</option>
+          <option value="windsurf">Windsurf</option>
+          <option value="cline">Cline</option>
+          <option value="continue">Continue</option>
+          <option value="aider">Aider</option>
+          <option value="other">Otro</option>
+        </select>
+
+        <div class="actions">
+          <button id="buildRoute">Ver mi ruta</button>
+          <a class="button secondary" href="./docs/quick-start.md">Guia quick start</a>
+          <a class="button secondary" href="./dashboards/softlab-diagram.html">Ver diagrama</a>
+          <a class="button secondary" href="./dashboards/example-cp0-cp5.html">Ver ejemplo resuelto</a>
+        </div>
+
+        <div class="footer-note">Perfil local con tu stack: `install/bootstrap-project.ps1` (Windows) o `./install/bootstrap-project.sh` (macOS/Linux). Onboarding personal: `install/start-onboarding.*`. Verificacion: `install/verify-governance.*`.</div>
+      </aside>
+
+      <section class="route" id="routePanel" aria-live="polite">
+        <h2 id="routeTitle">Ruta para Producto con Cursor</h2>
+        <p id="routeIntro"></p>
+        <div class="badge-row" id="badges"></div>
+        <div class="route-grid">
+          <article class="artifact"><b>Leer primero</b><div class="chip-row" id="readFirst"></div></article>
+          <article class="artifact"><b>Agentes sugeridos</b><div class="chip-row" id="agents"></div></article>
+          <article class="artifact"><b>Artefactos esperados</b><span id="artifacts"></span></article>
+          <article class="artifact"><b>Checklist de salida</b><span id="checklist"></span></article>
+        </div>
+        <h2 style="margin-top: 20px;">Prompt inicial recomendado</h2>
+        <p class="small" style="margin: 4px 0 0;">Pegalo tal cual en el chat de tu copilot para arrancar tu primera sesion con contexto.</p>
+        <pre class="prompt-box" id="prompt"></pre>
+        <div class="prompt-actions">
+          <button id="copyPrompt">Copiar prompt</button>
+          <span class="copy-status" id="copyStatus">Copiado al portapapeles</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const areaProfiles = {
+      product: {
+        label: 'Producto',
+        intro: 'Tu foco es convertir la entrada en problema, valor, alcance, decisiones y criterios claros antes de pedir implementacion.',
+        read: 'docs/quick-start.md, docs/spec-driven-development.md, core/feature-lifecycle.md, templates/spec-template.md, core/raci.md',
+        agents: 'product-manager, hermes-feature-orchestrator, solution-architect, tech-writer',
+        artifacts: 'CP0 intake, CP1 SRS, CP2 spec, criterios de aceptacion y decision log. Ejemplo resuelto en examples/feature-notification-preferences/.',
+        checklist: 'Problema claro, valor definido, alcance acotado, owners y evidencia de aprobacion.'
+      },
+      backend: {
+        label: 'Backend',
+        intro: 'Tu foco es contrato, integracion, datos, idempotencia, errores, observabilidad y seguridad del servidor.',
+        read: 'docs/quick-start.md, layer-packs/backend/QUICKSTART.md, layer-packs/backend/DATABASE_CONTEXT.md, examples/stack-guides/ (tu runtime)',
+        agents: 'backend-api-expert, data-schema-expert, sync, security',
+        artifacts: 'Contrato API, matriz de datos, ADR si cambia persistencia o integracion, fixtures anonimos.',
+        checklist: 'Payload definido, errores definidos, idempotencia cubierta, datos sensibles protegidos.'
+      },
+      frontend: {
+        label: 'Frontend',
+        intro: 'Tu foco es estados de UI, accesibilidad, contratos de API, feedback de errores y experiencia de usuario.',
+        read: 'docs/quick-start.md, layer-packs/frontend/QUICKSTART.md, core/trust5-checklist.md, examples/stack-guides/ (tu runtime)',
+        agents: 'frontend-ui-specialist, product-manager, qa-test-strategist',
+        artifacts: 'Estados UI, matriz de interacciones, criterios visuales, evidencia responsive.',
+        checklist: 'Estados vacio/cargando/error/listo cubiertos, accesibilidad basica y contrato API confirmado.'
+      },
+      android: {
+        label: 'Android',
+        intro: 'Tu foco es Kotlin, Compose, Clean Architecture, TDD, offline-first, persistencia local y MASVS.',
+        read: 'layer-packs/android/QUICKSTART.md, layer-packs/android/DATABASE_CONTEXT.md, database-context/database-feature-checklist.md',
+        agents: 'android-architect, sync, data-schema-expert, qa-test-strategist, security',
+        artifacts: 'Use cases, entidades, repositorios, pruebas, estrategia offline y evidencia de sync.',
+        checklist: 'TDD, offline/online validado, migracion local si aplica, seguridad y evidencia listas.'
+      },
+      ios: {
+        label: 'iOS',
+        intro: 'Tu foco es Swift/SwiftUI, arquitectura por capas, TDD, persistencia local, offline/sync y almacenamiento seguro (Keychain).',
+        read: 'layer-packs/ios/QUICKSTART.md, layer-packs/ios/DATABASE_CONTEXT.md, database-context/database-feature-checklist.md',
+        agents: 'mobile-architect, sync, data-schema-expert, qa-test-strategist, security',
+        artifacts: 'Use cases, modelo local, cliente de API, estrategia offline/sync, pruebas unitarias y de UI.',
+        checklist: 'Arquitectura por capas, offline/sync validado, datos sensibles en Keychain, pruebas listas.'
+      },
+      maui: {
+        label: 'MAUI',
+        intro: 'Tu foco es experiencia multiplataforma, MVVM, adapters por plataforma, contratos API con backend y almacenamiento local.',
+        read: 'layer-packs/maui/QUICKSTART.md, layer-packs/backend/QUICKSTART.md, examples/feature-work-order-sync/, core/feature-lifecycle.md',
+        agents: 'maui-app-specialist, backend-api-expert, sync, security, qa-test-strategist',
+        artifacts: 'ViewModels MVVM, contrato API, adapters, storage local, cola de sync, pruebas Android/Windows. Ejemplo resuelto en examples/feature-work-order-sync/.',
+        checklist: 'MVVM sin logica en UI, contrato API alineado con backend, adapters claros, persistencia segura y pruebas por plataforma.'
+      },
+      qa: {
+        label: 'QA',
+        intro: 'Tu foco es convertir criterios en escenarios, regresion, datos de prueba y evidencia verificable.',
+        read: 'agents-neutral/qa-test-strategist.md, core/trust5-checklist.md, database-context/database-feature-checklist.md',
+        agents: 'qa-test-strategist, security, product-manager',
+        artifacts: 'Matriz QA, escenarios positivos/negativos, evidencia, fixtures y reporte de riesgos.',
+        checklist: 'Criterios probados, regresion definida, datos anonimos y evidencia lista para aprobacion.'
+      },
+      security: {
+        label: 'Seguridad',
+        intro: 'Tu foco es privacidad, secretos, flujos sensibles, evidencia, permisos y controles por capa.',
+        read: 'agents-neutral/security.md, core/trust5-checklist.md, database-context/database-context-policy.md',
+        agents: 'security, mobile-architect, backend-api-expert, qa-test-strategist',
+        artifacts: 'Checklist seguridad, riesgos, mitigaciones, evidencia sanitizada y gate TRUST 5.',
+        checklist: 'Sin secretos, sin PII en logs/evidencia, permisos revisados y riesgos documentados.'
+      },
+      devops: {
+        label: 'DevOps',
+        intro: 'Tu foco es instalacion, automatizacion, ambientes, validaciones, release y trazabilidad.',
+        read: 'docs/quick-start.md, docs/verification-gates.md, docs/install-existing-project.md, layer-packs/infra/QUICKSTART.md, core/governance.md',
+        agents: 'devops-release, solution-architect, qa-test-strategist, security',
+        artifacts: 'Modulo IaC, matriz de entornos, SLO, runbook, evidencias de build/release y plan de rollback.',
+        checklist: 'Instalacion reproducible, secretos externalizados, validaciones ejecutadas, release y rollback documentados.'
+      },
+      data: {
+        label: 'Datos',
+        intro: 'Tu foco es schema, datasets, calidad de datos, linaje, mapeo local-backend y decisiones de persistencia/sync.',
+        read: 'layer-packs/data/QUICKSTART.md, database-context/data-model-template.md, database-context/database-context-policy.md, database-context/database-feature-checklist.md',
+        agents: 'data-schema-expert, sync, backend-api-expert',
+        artifacts: 'Contrato de dataset, reglas de calidad, linaje, matriz de datos, fixtures anonimos y ADR si cambia schema.',
+        checklist: 'Esquema versionado, calidad probada, linaje documentado, datos sensibles protegidos.'
+      },
+      'tech-writer': {
+        label: 'Documentacion tecnica',
+        intro: 'Tu foco es hacer entendible el flujo, conservar decisiones, wiki, runbooks y memoria de sesion.',
+        read: 'docs/quick-start.md, agents-neutral/tech-writer.md, docs/how-to-start-a-feature.md, docs/how-to-run-cp0-cp5.md',
+        agents: 'tech-writer, hermes-feature-orchestrator, product-manager',
+        artifacts: 'Wiki, decision log, runbook, resumen CP0-CP5 y memoria reutilizable.',
+        checklist: 'Documentacion clara, enlaces correctos, decisiones y evidencia disponibles.'
+      },
+      leadership: {
+        label: 'Liderazgo tecnico',
+        intro: 'Tu foco es alinear areas, resolver bloqueos, aprobar gates y mantener trazabilidad ejecutiva.',
+        read: 'core/raci.md, core/governance.md, dashboards/softlab-diagram.html',
+        agents: 'hermes-orchestrator, solution-architect, product-manager, devops-release',
+        artifacts: 'Estado ejecutivo, decisiones, riesgos, owners y aprobaciones.',
+        checklist: 'Responsables claros, bloqueos visibles, decisiones registradas y TRUST 5 completo.'
+      }
+    };
+
+    const ideProfiles = {
+      cursor: { label: 'Cursor', note: 'Lee automaticamente AGENTS.md, .cursorrules y .cursor/rules/ por capa. Tienes subagentes por rol en .cursor/agents/ (backend-api-expert, security, qa-test-strategist, etc.).' },
+      antigravity: { label: 'Antigravity', note: 'Usa el modo agentic con contexto controlado: primero onboarding, luego spec, luego tareas por capa.' },
+      vscode: { label: 'VS Code', note: 'Abre README.md y usa terminal integrada: ./install/start-onboarding.sh (macOS/Linux) o pwsh -File ./install/start-onboarding.ps1 (PowerShell 7).' },
+      'android-studio': { label: 'Android Studio', note: 'Empieza por layer-packs/android y valida contexto de datos antes de tocar persistencia local.' },
+      'visual-studio': { label: 'Visual Studio', note: 'Empieza por layer-packs/maui o backend segun tu solucion y registra decisiones de contrato.' },
+      jetbrains: { label: 'JetBrains', note: 'Usa el proyecto como carpeta de conocimiento; abre la ruta de capa y plantillas de spec/ADR.' },
+      'claude-code': { label: 'Claude Code', note: 'Lee CLAUDE.md (derivado de AGENTS.md), carga subagentes y skills del paquete (/feature, /intake, /spec, /adr, /trust5, /onboarding) y hooks de gobernanza. Reinicia la sesion tras instalar y corre /onboarding.' },
+      'github-copilot': { label: 'GitHub Copilot', note: 'Usa .github/copilot-instructions.md o el prompt de contrato en prompts/neutral-agent-contract.md y trabaja desde el spec.' },
+      'gemini-cli': { label: 'Gemini CLI', note: 'Lee GEMINI.md (derivado de AGENTS.md); luego solicita resumen por area y tareas.' },
+      windsurf: { label: 'Windsurf', note: 'Lee automaticamente .windsurfrules. Manten cambios acotados por capa y evidencia.' },
+      cline: { label: 'Cline', note: 'Lee .clinerules y AGENTS.md. Mantiene el flujo CP0-CP5 igual que cualquier otro agente.' },
+      continue: { label: 'Continue', note: 'Lee .continue/rules/softlab.md. Usa AGENTS.md como fuente de verdad y la SPEC como contrato.' },
+      aider: { label: 'Aider', note: 'Lee .aider.conf.yml y AGENTS.md. Limita ediciones a los Repo Paths acordados en CP3.' },
+      other: { label: 'Otro', note: 'Pega prompts/neutral-agent-contract.md (paste-anywhere) al inicio de la sesion y apunta a AGENTS.md. Luego abre tu layer pack.' }
+    };
+
+    const areaSelect = document.getElementById('area');
+    const ideSelect = document.getElementById('ide');
+    const routePanel = document.getElementById('routePanel');
+    const routeTitle = document.getElementById('routeTitle');
+    const routeIntro = document.getElementById('routeIntro');
+    const badges = document.getElementById('badges');
+    const readFirst = document.getElementById('readFirst');
+    const agents = document.getElementById('agents');
+    const artifacts = document.getElementById('artifacts');
+    const checklist = document.getElementById('checklist');
+    const promptBox = document.getElementById('prompt');
+    const copyStatus = document.getElementById('copyStatus');
+    const STORAGE_KEY = 'softlab-onboarding';
+
+    function renderChips(container, csv) {
+      container.innerHTML = '';
+      csv.split(',').map((s) => s.trim()).filter(Boolean).forEach((item) => {
+        const chip = document.createElement('span');
+        chip.className = 'file-chip';
+        chip.textContent = item;
+        container.appendChild(chip);
+      });
+    }
+
+    function buildPrompt(area, ide) {
+      return [
+        `Actua como ${area.label} dentro del Softlab (SDD agnostico de stack). Mi entorno es ${ide.label}.`,
+        '',
+        'Antes de proponer nada, lee:',
+        '1. AGENTS.md (reglas del marco)',
+        '2. team-bootstrap/project-profile.local.yml (mis capas, runtime y verification)',
+        `3. Mi ruta de area: ${area.read}`,
+        '',
+        'Reglas: no inventes APIs, rutas, metricas ni datos. No implementes antes de tener la SPEC (CP2) aprobada. Documentacion funcional en espanol; codigo e identificadores en ingles.',
+        '',
+        `Con ese contexto: dime mi siguiente paso en el ciclo CP0-CP5, los artefactos que me tocan (${area.artifacts.split('.')[0].toLowerCase()}), riesgos, preguntas abiertas y el checklist TRUST 5 aplicable.`
+      ].join('\n');
+    }
+
+    function renderRoute(withFeedback) {
+      const area = areaProfiles[areaSelect.value];
+      const ide = ideProfiles[ideSelect.value];
+      routeTitle.textContent = `Ruta para ${area.label} con ${ide.label}`;
+      routeIntro.textContent = `${area.intro} ${ide.note}`;
+      renderChips(readFirst, area.read);
+      renderChips(agents, area.agents);
+      artifacts.textContent = area.artifacts;
+      checklist.textContent = area.checklist;
+      badges.innerHTML = '';
+      ['CP0-CP5', 'TRUST 5', area.label, ide.label].forEach((item) => {
+        const span = document.createElement('span');
+        span.className = 'badge';
+        span.textContent = item;
+        badges.appendChild(span);
+      });
+      promptBox.textContent = buildPrompt(area, ide);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ area: areaSelect.value, ide: ideSelect.value }));
+      } catch (e) { /* almacenamiento no disponible */ }
+      if (withFeedback) {
+        routePanel.classList.remove('flash');
+        void routePanel.offsetWidth;
+        routePanel.classList.add('flash');
+      }
+    }
+
+    function copyPrompt() {
+      const text = promptBox.textContent;
+      const showOk = () => {
+        copyStatus.classList.add('show');
+        setTimeout(() => copyStatus.classList.remove('show'), 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk).catch(() => fallbackCopy(text, showOk));
+      } else {
+        fallbackCopy(text, showOk);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* sin permiso de copiado */ }
+      document.body.removeChild(ta);
+    }
+
+    function restoreSelection() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && areaProfiles[saved.area]) areaSelect.value = saved.area;
+        if (saved && ideProfiles[saved.ide]) ideSelect.value = saved.ide;
+      } catch (e) { /* almacenamiento no disponible */ }
+    }
+
+    document.getElementById('buildRoute').addEventListener('click', () => {
+      renderRoute(true);
+      routePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('copyPrompt').addEventListener('click', copyPrompt);
+    areaSelect.addEventListener('change', () => renderRoute(true));
+    ideSelect.addEventListener('change', () => renderRoute(true));
+    restoreSelection();
+    renderRoute(false);
+  </script>
+</body>
+</html>

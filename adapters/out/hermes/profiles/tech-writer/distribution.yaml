@@ -1,0 +1,5 @@
+name: tech-writer
+version: 1.0.0
+description: "Creates wiki, onboarding, runbooks, package docs, decision logs and session memory for the ecosystem."
+author: "Softlab"
+license: "MIT"

@@ -1,0 +1,10 @@
+# Aider - Softlab
+# Aider lee estas reglas como contexto de solo lectura en cada sesion.
+# Fuente de verdad: AGENTS.md (incluido abajo). Adaptador registrado en adapters/registry.yml.
+
+read:
+  - AGENTS.md
+  - prompts/neutral-agent-contract.md
+
+# Recordatorio: lee runtime.<capa> en team-bootstrap/project-profile.local.yml antes de implementar.
+# Idioma funcional segun team-bootstrap/project-profile.yml; codigo e identificadores en ingles.

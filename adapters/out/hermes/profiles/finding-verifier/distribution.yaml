@@ -1,0 +1,5 @@
+name: finding-verifier
+version: 1.0.0
+description: "Adversarially verifies a single review finding before it can block a delivery. Starts from the position that the finding is false and confirms it only by reproducing or tracing it in the code."
+author: "Softlab"
+license: "MIT"

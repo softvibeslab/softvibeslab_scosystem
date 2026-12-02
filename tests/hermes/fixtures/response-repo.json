@@ -1,0 +1,31 @@
+{
+  "status": "needs_clarification",
+  "request_id": "fixture-repo",
+  "summary": "Expediente CP0 propuesto. La rama solicitada no estaba disponible; se inspecciono otra referencia y se declara.",
+  "enriched_user_story": "Como cliente quiero recuperar mi contrasena por correo para volver a entrar sin llamar a soporte.",
+  "functional_scope": ["Solicitar recuperacion", "Recibir enlace", "Definir nueva contrasena"],
+  "out_of_scope": ["Recuperacion por SMS"],
+  "questions_by_role": {
+    "Negocio / Product Owner": ["Q01 - Cuanto dura el enlace?"],
+    "Seguridad": ["Q02 - Se cierran las sesiones activas?"]
+  },
+  "acceptance_criteria": [
+    "PROPUESTO - AC01: Dado un correo registrado, cuando se solicita recuperar, entonces llega un enlace de un solo uso."
+  ],
+  "technical_impact": {
+    "repos": ["VERIFICADO - repositorio-ejemplo inspeccionado en la referencia main; commit 0000000.", "PENDIENTE - la rama solicitada no figura entre las referencias consultadas."]
+  },
+  "qa_traceability": [
+    {"requirement": "AC01", "risk": "RK01 - enumeracion de cuentas", "test_case": "TC01 PROPUESTO - usar TD01: cuenta sintetica."}
+  ],
+  "risks": ["RK01 - Enumeracion de cuentas por mensajes distintos."],
+  "pending_decisions": ["D01 - DECISION HUMANA REQUERIDA: vigencia del enlace (Q01)."],
+  "cp_recommendation": "Mantener como borrador de CP0.",
+  "confidence": "medium",
+  "sources_used": [
+    "Entrada JSON del usuario: objetivo y restricciones.",
+    "VERIFICADO - repositorio-ejemplo@main: modulo de autenticacion inspeccionado.",
+    "NO DISPONIBLE - rama solicitada."
+  ],
+  "markdown_summary": "## Resumen\nBorrador para revision humana."
+}

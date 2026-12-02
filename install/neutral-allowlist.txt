@@ -1,0 +1,3 @@
+# Excepciones documentadas al bloqueo por extension de verify-neutral-package.*
+# Una ruta relativa por linea. Cada entrada debe tener una razon documentada.
+#

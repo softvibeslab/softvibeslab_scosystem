@@ -1,0 +1,29 @@
+layer: infra
+runtime: iac-platform
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - devops-release
+  - security
+  - solution-architect
+  - qa-test-strategist
+required_contracts:
+  - iac_module
+  - environment_matrix
+  - rollback_plan
+  - slo_definition
+required_gates:
+  - iac_reviewed
+  - secrets_externalized
+  - reproducible_provisioning
+  - rollback_tested
+  - trust5
+database_context:
+  mode: payload_only
+  direct_database_access: false
+  raw_sources_allowed: false
+outputs:
+  - iac_module
+  - environment_matrix
+  - slo_definition
+  - rollback_plan
+  - provisioning_evidence

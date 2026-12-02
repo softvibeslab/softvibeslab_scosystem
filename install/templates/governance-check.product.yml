@@ -1,0 +1,59 @@
+name: softlab-gates
+
+# Gate del Softlab dentro de un repo de producto.
+# Lo instala `install-into-project --with-ci`. El gobierno vive en .softlab/.
+# NO corre verify-neutral-package (este repo SI tiene codigo/datos reales).
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # necesario para comparar contra la rama base del PR
+
+      - name: Gobierno presente (.softlab)
+        shell: bash
+        run: |
+          ECO="$GITHUB_WORKSPACE/.softlab"
+          if [ ! -d "$ECO" ]; then echo "Falta .softlab/ (corre install-into-project)"; exit 1; fi
+          chmod +x "$ECO/install/verify-governance.sh"
+          "$ECO/install/verify-governance.sh" "$ECO"
+
+      - name: Validar perfil del equipo (si existe)
+        shell: bash
+        run: |
+          ECO="$GITHUB_WORKSPACE/.softlab"
+          P="$ECO/team-bootstrap/project-profile.local.yml"
+          if [ -f "$P" ]; then "$ECO/install/verify-governance.sh" "$ECO" --profile "$P"; else echo "Sin project-profile.local.yml (omito)."; fi
+
+      - name: Gate SPEC / FTD + evidencia TDD en features tocadas por el PR
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          ECO="$GITHUB_WORKSPACE/.softlab"
+          # Solo las carpetas de work/features/ que cambian en este PR. Cada una se valida
+          # segun su carril: CP0-CP5 (exige cp2-spec y contenido) o FTD (ftd.md), ambas con
+          # evidencia RED -> GREEN (--strict). Las features cerradas sin cambios no se re-evaluan.
+          "$ECO/install/verify-governance.sh" "$ECO" --changed-since "origin/$GITHUB_BASE_REF" --strict
+
+      - name: Gates de calidad del codigo (comandos del perfil, agnostico)
+        shell: bash
+        run: |
+          ECO="$GITHUB_WORKSPACE/.softlab"
+          P="$ECO/team-bootstrap/project-profile.local.yml"
+          if [ -f "$P" ]; then
+            chmod +x "$ECO/install/run-quality-gates.sh"
+            "$ECO/install/run-quality-gates.sh" "$P" "$GITHUB_WORKSPACE"
+          else
+            echo "Sin perfil local: no hay comandos de build/test/scan declarados (omito)."
+          fi
+
+      - name: Recordatorio
+        if: github.event_name == 'pull_request'
+        run: echo "Carril FTD para cambios acotados; Contrato (SPEC aprobada) para > 2 dias o multi-capa. TRUST 5 siempre; completa pull_request_template.md."

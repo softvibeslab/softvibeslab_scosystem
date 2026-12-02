@@ -1,0 +1,19 @@
+---
+description: Contexto de capa MAUI / cross-platform .NET del Softlab.
+globs: ["**/*.xaml", "**/ViewModels/**", "**/Platforms/**", "**/*Maui*/**", "**/*.xaml.cs"]
+alwaysApply: false
+---
+
+# Capa MAUI (auto-attach por ruta)
+
+Estas en la capa **maui** (o cross-platform declarada en `runtime.maui`).
+
+Antes de implementar:
+
+- Gates: `layer-packs/maui/QUICKSTART.md`, `DATABASE_CONTEXT.md`.
+- Lee `runtime.maui` en `team-bootstrap/project-profile.local.yml`.
+- Guia opcional: `examples/stack-guides/dotnet-maui.md` si aplica.
+- MVVM; storage local seguro; sync/offline segun spec.
+
+Gates: MVVM, contrato API, storage seguro, cross-platform, TRUST 5.
+Agentes: `maui-app-specialist`, `mobile-architect`.

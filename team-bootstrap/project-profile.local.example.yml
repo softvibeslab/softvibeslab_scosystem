@@ -1,0 +1,87 @@
+# Perfil local de EJEMPLO (agnostico). Copia a project-profile.local.yml y declara TU stack.
+# project-profile.local.yml NO se versiona (ver ../.gitignore).
+#
+# El marco NO prescribe tecnologia: layer packs = patron generico (api-services, web-ui, etc.).
+# Tu stack real va en runtime.<capa> + verification (comandos build/test/lint de TU repo).
+#
+# Ejemplos opcionales por stack:
+#   .example.dotnet.yml   — .NET Core + Blazor + MAUI
+#   .example.polyglot.yml — C# + Python + Next.js + MAUI
+
+project:
+  name: generic-product-suite
+  description: Producto multi-capa; el stack concreto lo declara el equipo abajo
+  owner_accountable: Product (PM)
+  start_date: 2026-06-01
+
+repos:
+  - name: product-api
+    url: https://example.invalid/repos/product-api
+    layers: [backend]
+  - name: product-web
+    url: https://example.invalid/repos/product-web
+    layers: [frontend]
+
+active_layers:
+  - backend
+  - frontend
+
+roles:
+  product: <persona>
+  architecture: <persona>
+  backend: <persona>
+  frontend: <persona>
+  qa: <persona>
+  security: <persona>
+  devops: <persona>
+  data: <persona>
+
+cadence:
+  daily: si
+  weekly: si
+  monthly_metrics: si
+
+metrics_targets:
+  lead_time_days: 15
+  spec_coverage: "100%"
+  gate_pass_rate: ">= 90%"
+  change_failure_rate: "< 15%"
+
+conventions:
+  functional_docs_language: es
+  code_language: en
+  feature_workdir: work/features
+  branch_prefix: feature/
+
+# Runtime generico de capa (layer pack). Sustituye por tu stack: dotnet-core | node | python | nextjs | kotlin-compose | etc.
+runtime:
+  backend: api-services
+  frontend: web-ui
+
+# Comandos de TU repo (cualquier lenguaje). El marco los ejecuta; no asume .NET ni Node.
+# Usa *_unix o *_windows solo si la sintaxis cambia; la clave base es el fallback comun.
+verification:
+  required_env: ""
+  required_tools: ""
+  build_cmd: ""
+  build_cmd_unix: ""
+  build_cmd_windows: ""
+  test_cmd: ""
+  test_cmd_unix: ""
+  test_cmd_windows: ""
+  lint_cmd: ""
+  secret_scan_cmd: ""
+  openapi: ""
+
+integrations:
+  ci: github-actions
+  issue_tracker: github
+  secrets_manager: cloud-kms
+
+# Fuentes de conocimiento para /enrich (docs/hermes-integration.md). Sin secretos: el token
+# vive en ~/.softlab/hermes.env (install/setup-hermes.*).
+knowledge:
+  hermes: disabled              # enabled | disabled
+  default_context: workspace  # ask | workspace+hermes | workspace
+  client: ""         # opcional: campo client del request a Hermes
+  project: ""       # opcional: campo project del request a Hermes

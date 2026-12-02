@@ -1,0 +1,5 @@
+name: hermes-orchestrator
+version: 1.0.0
+description: "Coordinates cross-area work, routes requests to specialist agents, enforces checkpoints and keeps TRUST 5 visible."
+author: "Softlab"
+license: "MIT"

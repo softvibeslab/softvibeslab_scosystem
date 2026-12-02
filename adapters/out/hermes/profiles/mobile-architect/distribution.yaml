@@ -1,0 +1,5 @@
+name: mobile-architect
+version: 1.0.0
+description: "Guides native mobile features (Android, iOS) and cross-platform (MAUI) using layered architecture, TDD, local persistence, offline/sync and mobile security. Platform-agnostic."
+author: "Softlab"
+license: "MIT"

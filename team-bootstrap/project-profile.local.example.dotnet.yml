@@ -1,0 +1,78 @@
+# Ejemplo OPCIONAL: stack .NET Core + Blazor + MAUI (un stack concreto, no el default del marco).
+# Copia a project-profile.local.yml solo si ese es TU stack.
+# El marco es agnostico: layer packs genericos + guias en examples/stack-guides/.
+#
+# Otros ejemplos: project-profile.local.example.yml (neutral), .example.polyglot.yml
+
+project:
+  name: generic-field-ops-suite
+  description: Suite de operaciones de campo con API .NET Core, web Blazor y app MAUI
+  owner_accountable: Product (PM)
+  start_date: 2026-06-01
+
+repos:
+  - name: field-ops-api
+    url: https://example.invalid/repos/field-ops-api
+    layers: [backend]
+  - name: field-ops-web
+    url: https://example.invalid/repos/field-ops-web
+    layers: [frontend]
+  - name: field-ops-maui
+    url: https://example.invalid/repos/field-ops-maui
+    layers: [maui]
+
+active_layers:
+  - backend
+  - frontend
+  - maui
+
+roles:
+  product: <persona>
+  architecture: <persona>
+  backend: <persona>
+  frontend: <persona>
+  maui: <persona>
+  qa: <persona>
+  security: <persona>
+  devops: <persona>
+  data: <persona>
+
+cadence:
+  daily: si
+  weekly: si
+  monthly_metrics: si
+
+metrics_targets:
+  lead_time_days: 15
+  spec_coverage: "100%"
+  gate_pass_rate: ">= 90%"
+  change_failure_rate: "< 15%"
+
+conventions:
+  functional_docs_language: es
+  code_language: en
+  feature_workdir: work/features
+  branch_prefix: feature/
+
+runtime:
+  backend: dotnet-core
+  backend_language: csharp
+  backend_notes: "ASP.NET Core minimal APIs, EF Core, integration tests"
+  frontend: blazor
+  frontend_language: csharp
+  frontend_notes: "Blazor Server o WASM segun despliegue del equipo"
+  maui: dotnet-maui
+
+verification:
+  required_env: ""
+  required_tools: "dotnet"
+  build_cmd: "dotnet build"
+  test_cmd: "dotnet test"
+  lint_cmd: ""
+  secret_scan_cmd: ""
+  openapi: ""
+
+integrations:
+  ci: github-actions
+  issue_tracker: github
+  secrets_manager: cloud-kms

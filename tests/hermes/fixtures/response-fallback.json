@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "summary": "Hermes devolvio texto no JSON; se entrega como markdown_summary fallback.",
+  "acceptance_criteria": [],
+  "questions_by_role": {},
+  "risks": [
+    "Salida no JSON del agente."
+  ],
+  "confidence": "low",
+  "sources_used": [
+    "Hermes textual fallback"
+  ],
+  "markdown_summary": "[set 1] delegating 2 tasks\n  ok [1/2] inspeccion\n{\n  \"status\": \"needs_clarification\",\n  \"request_id\": \"fixture-fallback\",\n  \"summary\": \"Contenido real dentro del markdown.\",\n  \"acceptance_criteria\": [\n    \"PROPUESTO - AC01: criterio de ejemplo.\"\n  ],\n  \"questions_by_role\": {\n    \"Negocio\": [\n      \"Q-01 - pregunta de ejemplo\"\n    ]\n  },\n  \"confidence\": \"medium\",\n  \"sources_used\": [\n    \"VERIFICADO - repositorio-ejemplo@main\",\n    \"DOCUMENTACION CONSULTADA - guia de ejemplo\"\n  ]\n}"
+}

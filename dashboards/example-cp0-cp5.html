@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplo Resuelto CP0-CP5 | Softlab</title>
+  <style>
+    :root {
+      --ink: #071b4d;
+      --muted: #52657e;
+      --line: #d9e4f1;
+      --blue: #1b66d8;
+      --teal: #1aa3a3;
+      --green: #2f9e44;
+      --yellow: #b88200;
+      --violet: #6f42c1;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #ffffff 0%, #f3f8fc 100%); color: var(--ink); }
+    .page { padding: 28px clamp(18px, 4vw, 56px); }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; }
+    .subtitle { margin: 12px 0 0; max-width: 880px; color: var(--muted); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.45; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 26px; }
+    .badge { padding: 7px 11px; border-radius: 999px; background: #eef7ff; color: #1455a6; font-weight: 800; font-size: 13px; }
+    .badge.green { background: #e8f6ec; color: #1c7a36; }
+    .timeline { display: grid; gap: 16px; }
+    .cp {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px;
+      border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.94);
+      box-shadow: 0 12px 30px rgba(18, 54, 94, 0.07); padding: 20px;
+    }
+    .cp .tag { display: grid; place-items: center; align-self: start; width: 96px; height: 52px; border-radius: 8px; color: white; font-weight: 900; font-size: 22px; }
+    .cp0 .tag { background: var(--blue); }
+    .cp1 .tag { background: #1771d0; }
+    .cp2 .tag { background: var(--teal); }
+    .cp3 .tag { background: #168a57; }
+    .cp4 .tag { background: var(--yellow); }
+    .cp5 .tag { background: var(--violet); }
+    .cp h2 { margin: 0 0 4px; font-size: 21px; }
+    .cp .role { color: var(--muted); font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+    .cp p { margin: 0 0 10px; color: var(--muted); line-height: 1.5; }
+    .cp ul { margin: 0 0 12px; padding-left: 18px; color: var(--muted); line-height: 1.5; }
+    .gate { display: inline-block; padding: 6px 10px; border-radius: 6px; background: #e8f6ec; color: #1c7a36; font-weight: 800; font-size: 12px; }
+    .links a { display: inline-block; margin: 8px 10px 0 0; color: var(--blue); font-weight: 700; text-decoration: none; font-size: 14px; }
+    .links a:hover { text-decoration: underline; }
+    .footer-note { margin-top: 24px; padding: 18px; border-radius: 8px; background: #062f62; color: white; font-weight: 700; line-height: 1.5; }
+    .footer-note a { color: #9fd0ff; }
+    @media (max-width: 720px) { .cp { grid-template-columns: 1fr; } .cp .tag { width: 80px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Ejemplo resuelto: Notification Preferences</h1>
+    <p class="subtitle">Una iniciativa ficticia y neutral recorriendo el ciclo CP0 -> CP5 con artefactos reales, gates y decisiones. Sirve para ver el patron completo antes de aplicarlo a tu propia feature.</p>
+    <div class="meta">
+      <span class="badge">Capas: backend, frontend</span>
+      <span class="badge">Accountable: Product (PM)</span>
+      <span class="badge green">Estado: closed</span>
+      <span class="badge">Lead time: 11 dias</span>
+      <span class="badge">Gate pass rate: 100%</span>
+    </div>
+
+    <section class="timeline">
+      <article class="cp cp0">
+        <div class="tag">CP0</div>
+        <div>
+          <h2>Intake</h2>
+          <div class="role">2026-05-04 · Product (PM)</div>
+          <p>3 tickets y soporte reportan ruido: los operadores reciben todas las notificaciones y silencian la app completa.</p>
+          <ul>
+            <li>No-goals: sin email/SMS, sin notificaciones nuevas, sin preferencia por dispositivo.</li>
+            <li>Capas afectadas: backend, frontend. Tamano: &gt; 2 dias (SPEC obligatoria).</li>
+          </ul>
+          <span class="gate">Gate CP0 -&gt; CP1 OK</span>
+          <div class="links"><a href="../examples/feature-notification-preferences/cp0-intake.md">cp0-intake.md</a></div>
+        </div>
+      </article>
+
+      <article class="cp cp1">
+        <div class="tag">CP1</div>
+        <div>
+          <h2>SRS</h2>
+          <div class="role">2026-05-06 · Product (PM)</div>
+          <p>Problema, necesidades y riesgos con trazabilidad. Riesgo clave: desactivar avisos criticos.</p>
+          <ul>
+            <li>NEED-001 ver/cambiar preferencias · NEED-002 categoria critica no editable · NEED-003 por cuenta.</li>
+            <li>Aprobacion humana registrada.</li>
+          </ul>
+          <span class="gate">Gate CP1 -&gt; CP2 OK</span>
+          <div class="links"><a href="../examples/feature-notification-preferences/cp1-srs.md">cp1-srs.md</a></div>
+        </div>
+      </article>
+
+      <article class="cp cp2">
+        <div class="tag">CP2</div>
+        <div>
+          <h2>Spec</h2>
+          <div class="role">2026-05-08 · Architecture (ARCH)</div>
+          <p>Requisitos ejecutables, RACI y criterios de aceptacion. Meta: -50% tickets por ruido en 60 dias.</p>
+          <ul>
+            <li>REQ-001..004 incluyen 403 sin filtrado de datos y categoria critica bloqueada.</li>
+          </ul>
+          <span class="gate">Gate CP2 -&gt; CP3 OK</span>
+          <div class="links">
+            <a href="../examples/feature-notification-preferences/cp2-spec.md">cp2-spec.md</a>
+            <a href="../examples/feature-notification-preferences/adr-0001-preferences-by-account.md">ADR-0001</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cp cp3">
+        <div class="tag">CP3</div>
+        <div>
+          <h2>Implementation Plan</h2>
+          <div class="role">2026-05-09 · Architecture (ARCH)</div>
+          <p>Tareas por capa, contrato versionado v1, branch strategy y rollback por feature flag.</p>
+          <ul>
+            <li>Gates: contrato versionado, integration tests, safe logs, idempotencia, TRUST 5.</li>
+          </ul>
+          <span class="gate">Gate CP3 -&gt; CP4 OK</span>
+          <div class="links"><a href="../examples/feature-notification-preferences/cp3-implementation-plan.md">cp3-implementation-plan.md</a></div>
+        </div>
+      </article>
+
+      <article class="cp cp4">
+        <div class="tag">CP4</div>
+        <div>
+          <h2>Validation</h2>
+          <div class="role">2026-05-14 · QA</div>
+          <p>Pruebas pass, 2 hallazgos corregidos (texto + idempotencia concurrente), threat model revisado.</p>
+          <ul>
+            <li>TRUST 5 completo, sin waivers. Decision: advance.</li>
+          </ul>
+          <span class="gate">Gate CP4 -&gt; CP5 OK</span>
+          <div class="links">
+            <a href="../examples/feature-notification-preferences/cp4-validation.md">cp4-validation.md</a>
+            <a href="../examples/feature-notification-preferences/threat-model.md">threat-model.md</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cp cp5">
+        <div class="tag">CP5</div>
+        <div>
+          <h2>Closure</h2>
+          <div class="role">2026-05-15 · Product (PM)</div>
+          <p>Memoria compartida, decisiones versionadas, aprendizajes con accion y backlog siguiente.</p>
+          <ul>
+            <li>Aprendizaje: mover threat model a CP2 cuando toque autorizacion.</li>
+            <li>Backlog: evaluar email/SMS y resumen diario configurable.</li>
+          </ul>
+          <span class="gate">Gate CP5 (Closure) OK</span>
+          <div class="links">
+            <a href="../examples/feature-notification-preferences/cp5-closure.md">cp5-closure.md</a>
+            <a href="../examples/feature-notification-preferences/decision-log.md">decision-log.md</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer-note">
+      Patron generico: entrada -&gt; ia guia -&gt; requerimiento -&gt; diseno y plan -&gt; validacion -&gt; entrega.
+      Cada plantilla esta en <a href="../examples/feature-notification-preferences/cp0-intake.md">examples/</a> y su version en blanco en
+      <a href="../templates/intake-template.md">templates/</a>. Detalle del flujo en core/feature-lifecycle.md.
+    </div>
+  </main>
+</body>
+</html>

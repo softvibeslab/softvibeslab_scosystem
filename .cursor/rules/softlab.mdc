@@ -1,0 +1,26 @@
+---
+description: Reglas del Softlab (SDD agnostico). Resume AGENTS.md.
+globs:
+alwaysApply: true
+---
+
+# Softlab (Cursor rules)
+
+Fuente de verdad: `AGENTS.md`. SDD: `docs/spec-driven-development.md`.
+
+Patron: entrada -> ia guia -> requerimiento -> diseno y plan -> validacion -> entrega.
+Rutas: en producto instalado, gobierno bajo `.softlab/`; expedientes en
+`work/features/` o `ai-specs/changes/` de la raíz, nunca dentro del marco.
+
+Al empezar:
+- Ubica area, capas y objetivo antes de codificar.
+- Lee `team-bootstrap/project-profile.local.yml` (`runtime`, `verification`).
+- Iniciativa > 2 dias o cambio multi-capa: spec (CP2) antes de codigo.
+
+Reglas agnosticas:
+- Layer packs genericos; stack real en `runtime.<capa>`.
+- Contrato (CP2) = frontera; CP3 con Repo Paths.
+- Gates de codigo: `verification` del perfil + TRUST 5.
+- Sin secretos ni datos de cliente en ejemplos o logs.
+
+Referencias: `core/feature-lifecycle.md`, `docs/cp0-cp5-vs-ai-specs.md`, `layer-packs/`, `examples/stack-guides/` (opcional).

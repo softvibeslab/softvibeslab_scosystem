@@ -1,0 +1,18 @@
+---
+description: Contexto de capa data del Softlab (datasets, pipelines; cualquier runtime).
+globs: ["**/dbt/**", "**/models/**", "**/pipelines/**", "**/etl/**", "**/*.sql", "**/warehouse/**", "**/transformations/**"]
+alwaysApply: false
+---
+
+# Capa data (auto-attach por ruta)
+
+Estas en la capa **data** (`pipelines-warehouse` generico; tu stack en el perfil).
+
+Antes de implementar:
+
+- Contrato y gates: `layer-packs/data/QUICKSTART.md`, `DATABASE_CONTEXT.md`.
+- Lee `runtime.data` en `team-bootstrap/project-profile.local.yml` (dbt | spark | pipelines-warehouse | ...).
+- El contrato del dataset (CP2) es la frontera: columnas, tipos, calidad y linaje.
+
+Gates: esquema versionado, pruebas de calidad de datos, manejo de PII, pipeline reproducible, TRUST 5.
+Agente: `data-schema-expert`.

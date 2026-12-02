@@ -1,0 +1,5 @@
+name: solution-architect
+version: 1.0.0
+description: "Owns architecture boundaries, ADRs, cross-layer tradeoffs, integration strategy and long-term maintainability."
+author: "Softlab"
+license: "MIT"

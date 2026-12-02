@@ -1,0 +1,45 @@
+{
+  "request_id": "fixture-dict",
+  "operation": "enrich_user_story",
+  "mode": "draft_only",
+  "status": "propuesto",
+  "title": "Como cliente quiero recuperar mi contrasena por correo",
+  "questions": [
+    {"id": "Q01", "question": "Cuanto tiempo es valido el enlace de recuperacion?", "owner": "Product Owner", "status": "pendiente"},
+    {"id": "Q02", "question": "Se cierran las sesiones activas al cambiar la contrasena?", "owner": "Seguridad", "status": "pendiente"}
+  ],
+  "acceptance_criteria": [
+    {"id": "AC-01", "status": "propuesto", "criterion": "Dado un correo registrado, cuando el cliente solicita recuperar, entonces recibe un enlace de un solo uso."},
+    {"id": "AC-02", "status": "propuesto", "criterion": "Dado un enlace vencido, cuando el cliente lo abre, entonces ve un mensaje para solicitar uno nuevo."}
+  ],
+  "business_rules": [
+    {"id": "BR-01", "status": "propuesto", "rule": "El enlace es de un solo uso.", "decision_dependencies": ["Q01"]}
+  ],
+  "risks": [
+    {"id": "R-01", "status": "propuesto", "description": "Enumeracion de cuentas por mensajes distintos.", "mitigation": "Mensaje generico de confirmacion."}
+  ],
+  "test_scenarios": [
+    {"id": "TC-01", "requirement_ids": ["AC-01"], "risk_ids": ["R-01"], "scenario": "Solicitar recuperacion con un correo registrado.", "expected_result": "Llega un enlace de un solo uso.", "test_data_ids": ["TD-01"], "execution_status": "pendiente", "evidence": []},
+    {"id": "TC-02", "requirement_ids": ["AC-02"], "risk_ids": [], "scenario": "Abrir un enlace vencido.", "expected_result": "Mensaje para solicitar un enlace nuevo.", "test_data_ids": ["TD-02"], "execution_status": "pendiente", "evidence": []}
+  ],
+  "test_data": [
+    {"id": "TD-01", "status": "propuesto", "description": "Cuenta sintetica con buzon de pruebas controlado."},
+    {"id": "TD-02", "status": "propuesto", "description": "Enlace sintetico emitido hace mas tiempo que la vigencia."}
+  ],
+  "design_status": {"status": "propuesto", "functional_design": "Solicitar, recibir correo, abrir enlace, definir contrasena.", "technical_design": "Pendiente de inspeccion autorizada.", "ux_design": "Pendientes textos y estados de error."},
+  "estimate": {"status": "pendiente", "label": "ESTIMACION A VALIDAR", "value": null, "unit": null, "reason": "Faltan decisiones Q01 y Q02.", "dependencies": ["Resolver Q01", "Resolver Q02"]},
+  "technical_impact": [
+    {"id": "TI-01", "status": "pendiente", "description": "Servicio de identidad: emision y validacion de enlaces."}
+  ],
+  "traceability": [
+    {"requirement_id": "AC-01", "scenario_ids": ["TC-01"], "test_data_ids": ["TD-01"]}
+  ],
+  "evidence": {
+    "status": "parcial",
+    "sources": [
+      {"source": "story de la solicitud", "type": "requisito proporcionado", "status": "consultada"},
+      {"source": "repositorio-ejemplo", "type": "repositorio", "status": "no disponible"}
+    ],
+    "limitations": ["El repositorio indicado no estaba disponible para inspeccion."]
+  }
+}

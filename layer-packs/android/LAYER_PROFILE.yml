@@ -1,0 +1,30 @@
+layer: android
+runtime: kotlin-compose
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - android-architect
+  - sync
+  - data-schema-expert
+  - qa-test-strategist
+  - security
+required_contracts:
+  - domain_model
+  - ui_state_matrix
+  - local_persistence_contract
+  - sync_contract
+required_gates:
+  - tdd
+  - clean_architecture
+  - offline_first
+  - mobile_security
+  - trust5
+database_context:
+  mode: curated_or_anonymized
+  direct_database_access: true
+  raw_sources_allowed: false
+outputs:
+  - domain_model
+  - ui_states
+  - offline_strategy
+  - unit_and_ui_tests
+  - mobile_security_review

@@ -1,0 +1,30 @@
+layer: ios
+runtime: swift-swiftui
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - mobile-architect
+  - sync
+  - data-schema-expert
+  - qa-test-strategist
+  - security
+required_contracts:
+  - api_contract
+  - local_model
+  - error_model
+  - integration_fixture
+required_gates:
+  - clean_architecture
+  - unit_and_ui_tests
+  - offline_review
+  - secure_storage
+  - trust5
+database_context:
+  mode: curated_or_anonymized
+  direct_database_access: true
+  raw_sources_allowed: false
+outputs:
+  - use_cases
+  - local_model
+  - api_client
+  - test_evidence
+  - sync_strategy

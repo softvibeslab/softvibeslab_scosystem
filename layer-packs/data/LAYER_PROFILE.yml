@@ -1,0 +1,29 @@
+layer: data
+runtime: pipelines-warehouse
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - data-schema-expert
+  - backend-api-expert
+  - qa-test-strategist
+  - security
+required_contracts:
+  - dataset_contract
+  - schema_version
+  - data_quality_rules
+  - lineage_doc
+required_gates:
+  - schema_versioned
+  - data_quality_tests
+  - pii_handling_review
+  - reproducible_pipeline
+  - trust5
+database_context:
+  mode: curated_or_anonymized
+  direct_database_access: true
+  raw_sources_allowed: false
+outputs:
+  - dataset_contract
+  - data_quality_report
+  - lineage_doc
+  - nfr_freshness_volume
+  - test_evidence

@@ -1,0 +1,3 @@
+verification:
+  required_env: "SOFTLAB_TEST_REQUIRED_PATH"
+  build_cmd: "true"

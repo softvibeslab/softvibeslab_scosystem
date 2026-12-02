@@ -1,0 +1,81 @@
+# Perfil del equipo / proyecto que adopta el Softlab.
+# Esta es la PLANTILLA neutral. Copiala a project-profile.local.yml y llenala con
+# datos reales; el archivo .local.yml NO se versiona en el paquete neutral (ver ../.gitignore).
+
+project:
+  name: <project-name>
+  description: <una linea>
+  owner_accountable: <role/persona>          # unico accountable global
+  start_date: <yyyy-mm-dd>
+
+repos:
+  - name: <repo-name>
+    url: <repo-url>
+    layers: [backend]                         # capas que vive este repo
+  # - name: ...
+
+active_layers:                                # de: backend, frontend, android, ios, maui, data, infra
+  - backend
+  - frontend
+
+roles:                                        # responsables por area (RACI base en ../core/raci.md)
+  product: <persona>
+  architecture: <persona>
+  backend: <persona>
+  frontend: <persona>
+  qa: <persona>
+  security: <persona>
+  devops: <persona>
+  data: <persona>
+
+cadence:                                      # ver ../core/governance.md
+  daily: <si/no>
+  weekly: <si/no>
+  monthly_metrics: <si/no>
+
+metrics_targets:                              # ver ../core/metrics.md
+  lead_time_days: <objetivo>
+  spec_coverage: "100%"
+  gate_pass_rate: ">= 90%"
+  change_failure_rate: "< 15%"
+
+conventions:
+  functional_docs_language: es
+  code_language: en
+  feature_workdir: work/features                 # generado por scaffold-feature
+  branch_prefix: feature/
+
+# Runtime del equipo (especializacion local; los layer packs siguen genericos).
+# Regla: declara runtime.<capa> (y <capa>_language si aplica) para CADA entrada de active_layers,
+# incluidas capas custom. Los agentes leen runtime.<capa> antes de proponer implementacion.
+#
+# ABIERTO / POLIGLOTA: una capa NO esta atada a un solo runtime. Si una capa usa varios stacks
+# (p. ej. backend mayormente C# pero Python para requerimientos de datos/ML), declara una LISTA
+# y elige por requerimiento/servicio en CP3. El primero es el default.
+runtime:
+  backend: api-services                        # especializa: dotnet-core | node | python | go | java | ...
+  # backend_language: typescript               # opcional segun stack
+  frontend: web-ui                             # especializa: nextjs | react | blazor | vue | angular | ...
+  # frontend_language: typescript
+  # android: kotlin-compose
+  # ios: swift-swiftui
+  # maui: dotnet-maui
+  # Poliglota: backend: [api-services, python]  — elige por servicio en CP3
+  # data: pipelines-warehouse | dbt | spark
+  # infra: iac-platform | terraform | pulumi
+  # <custom-layer>: <runtime>                  # misma regla; lista si es poliglota
+
+integrations:
+  ci: <github-actions | gitlab | azure | otro>
+  issue_tracker: <jira | github | otro>
+  secrets_manager: <vault | cloud-kms | otro>
+
+# Gates de calidad sobre el CODIGO real. El marco es AGNOSTICO: aqui declaras los comandos
+# de TU stack (.NET, Node, Python, Go, lo que sea). run-quality-gates.* y el CI los ejecutan.
+# Deja vacio "" lo que no apliques; el marco no asume ningun lenguaje.
+verification:
+  build_cmd: ""          # p.ej. "dotnet build" | "npm run build" | "mvn -q compile" | "go build ./..."
+  test_cmd: ""           # p.ej. "dotnet test" | "npm test" | "pytest -q" | "go test ./..."
+  lint_cmd: ""           # p.ej. "dotnet format --verify-no-changes" | "eslint ." | "ruff check"
+  secret_scan_cmd: ""    # p.ej. "gitleaks detect --no-banner" | "trufflehog filesystem ."
+  openapi: ""            # ruta a tu OpenAPI para verify-openapi (cp2-spec vs contrato), si aplica

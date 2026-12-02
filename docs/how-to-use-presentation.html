@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar el harness</title>
+<meta name="description" content="Presentación de uso del harness de desarrollo y QA con IA: instalación, carriles, flujo, tests primero, QA y gates.">
+<style>
+  :root {
+    --bg: #eef3fa;
+    --slide: #ffffff;
+    --ink: #071b4d;
+    --muted: #51627a;
+    --line: #d8e2f1;
+    --soft: #f6f9fd;
+    --blue: #1b66d8;
+    --teal: #1aa3a3;
+    --green: #2f9e44;
+    --yellow: #b07c00;
+    --red: #d62839;
+    --code-bg: #0d1b3a;
+    --code-ink: #e6edf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #070d1c;
+      --slide: #0f1a33;
+      --ink: #e8eefb;
+      --muted: #9fb0cc;
+      --line: #22345a;
+      --soft: #142242;
+      --blue: #5b9bff;
+      --teal: #3cc8c8;
+      --green: #5cc86e;
+      --yellow: #e0b23a;
+      --red: #ff6b7a;
+      --code-bg: #060c1a;
+      --code-ink: #e6edf8;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #070d1c;
+    --slide: #0f1a33;
+    --ink: #e8eefb;
+    --muted: #9fb0cc;
+    --line: #22345a;
+    --soft: #142242;
+    --blue: #5b9bff;
+    --teal: #3cc8c8;
+    --green: #5cc86e;
+    --yellow: #e0b23a;
+    --red: #ff6b7a;
+    --code-bg: #060c1a;
+    --code-ink: #e6edf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  .deck { position: relative; width: 100%; height: 100%; }
+  .slide {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(1120px, calc(100% - 32px));
+    height: min(680px, calc(100% - 96px));
+    background: var(--slide);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 44px 56px;
+    display: none;
+    flex-direction: column;
+    overflow: auto;
+    box-shadow: 0 10px 40px rgba(7, 27, 77, .08);
+  }
+  .slide.active { display: flex; }
+  .kicker {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 18px; }
+  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 22px; }
+  h3 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 760px; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; gap: 16px; }
+  .grid > * { min-width: 0; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card p { color: var(--muted); font-size: 15px; margin: 0; }
+  .card.blue { border-top: 4px solid var(--blue); }
+  .card.teal { border-top: 4px solid var(--teal); }
+  .card.green { border-top: 4px solid var(--green); }
+  .card.yellow { border-top: 4px solid var(--yellow); }
+  .card.red { border-top: 4px solid var(--red); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: .9em; white-space: nowrap; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 0;
+  }
+  pre .c { color: #8fa3c4; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: var(--soft);
+  }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
+  .flow .step {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .flow .step.hl { border-color: var(--blue); color: var(--blue); }
+  .flow .arrow { color: var(--muted); }
+  .row-red td:nth-child(2) { color: var(--red); font-weight: 700; }
+  .row-green td:nth-child(2) { color: var(--green); font-weight: 700; }
+  ul.clean { margin: 0; padding-left: 20px; }
+  ul.clean li { margin: 0 0 8px; }
+  .slide.dense { padding: 34px 48px; }
+  .dense h2 { font-size: 28px; margin-bottom: 14px; }
+  .dense h3 { font-size: 16px; margin-bottom: 6px; }
+  .dense .card { padding: 12px 14px; }
+  .dense .card p, .dense table, .dense ol.clean li, .dense ul.clean li { font-size: 14px; }
+  .dense th, .dense td { padding: 6px 10px; }
+  .dense pre { font-size: 13px; padding: 10px 14px; line-height: 1.5; }
+  .dense .flow { margin: 4px 0 8px; }
+  .dense .flow .step { padding: 6px 10px; font-size: 14px; }
+  .refs { margin-top: 10px; }
+  .dense > * { flex-shrink: 0; }
+  .dense table.compact th, .dense table.compact td { padding: 4px 10px; font-size: 13px; }
+  .refs td { font-size: 13px; padding: 4px 10px; }
+  .title-slide { justify-content: center; }
+  .title-slide .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .footer-note { margin-top: auto; padding-top: 14px; font-size: 13px; color: var(--muted); }
+  .controls {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .controls button {
+    background: var(--slide);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--blue); }
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--blue); transition: width .2s; }
+  @media (max-width: 760px) {
+    .slide { padding: 24px 20px; height: calc(100% - 72px); top: 8px; bottom: auto; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+    .slide.dense { padding: 24px 20px; }
+    .lead { font-size: 17px; }
+  }
+  @media print {
+    body { overflow: visible; background: #fff; }
+    .controls, .progress { display: none; }
+    .slide > * { zoom: 1 !important; }
+    .slide {
+      display: flex !important;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      box-shadow: none;
+      border: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide active title-slide" aria-label="Portada">
+    <p class="kicker">Harness de desarrollo y QA con IA</p>
+    <h1>Cómo usar el harness</h1>
+    <p class="lead">De una idea o un bug a una entrega con pruebas, evidencia y QA, con cualquier stack y cualquier herramienta de IA.</p>
+    <div class="tags">
+      <span class="pill">Windows y macOS</span>
+      <span class="pill">Agnóstico de stack</span>
+      <span class="pill">Claude Code · Codex · Cursor · Copilot · Gemini…</span>
+      <span class="pill">v1.0.0 + Unreleased</span>
+    </div>
+    <p class="footer-note">Avanza con → / espacio / clic · Retrocede con ← · Imprime a PDF con Ctrl/Cmd + P</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide dense" aria-label="Qué es">
+    <p class="kicker">Qué es y dónde vive</p>
+    <h2>Un marco que le pone reglas al trabajo con IA</h2>
+    <div class="grid g4">
+      <div class="card blue"><h3>Saber qué se construye</h3><p>Ningún código sin una historia LISTA (Contrato) o una sección <code>## Claridad</code> (FTD).</p></div>
+      <div class="card teal"><h3>Tests primero</h3><p>Cada comportamiento tiene su prueba en rojo antes de implementarlo y en verde después.</p></div>
+      <div class="card green"><h3>Evidencia en archivos</h3><p>Estado, decisiones y salidas observadas viven en el repo, no en el chat.</p></div>
+      <div class="card yellow"><h3>TRUST 5 antes de cerrar</h3><p>Tested · Readable · Unified · Secured · Trackable, con evidencia ejecutada.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+<pre>repo-de-producto/
+├── <b>.softlab/</b>          <span class="c"># el marco</span>
+│   └── team-bootstrap/
+│       └── project-profile.local.yml
+├── .claude/  AGENTS.md  ...   <span class="c"># adaptadores de IA</span>
+├── <b>work/stories/</b>          <span class="c"># expedientes de historia</span>
+├── <b>work/features/</b>         <span class="c"># FTD y CP0-CP5</span>
+└── <b>ai-specs/changes/</b>      <span class="c"># cambios con contrato</span></pre>
+      <div>
+        <table>
+          <tr><th>El marco define</th><th>Tu equipo define</th></tr>
+          <tr><td>Carriles, CP0-CP5, TRUST 5</td><td>Capas activas</td></tr>
+          <tr><td>Plantillas y skills</td><td>Stack por capa (<code>runtime</code>)</td></tr>
+          <tr><td>Gates y evidencia esperada</td><td>Comandos build/test/lint</td></tr>
+          <tr><td>Agentes y reglas</td><td>El código</td></tr>
+        </table>
+        <p class="muted" style="margin-top:8px">Nunca escribas documentación del producto dentro de <code>.softlab/</code>.</p>
+      </div>
+    </div>
+    <p class="footer-note">Sin código, datos ni nombres de productos o clientes: privacy by default.</p>
+  </section>
+
+
+  <!-- 3 -->
+  <section class="slide" aria-label="Instalar">
+    <p class="kicker">Paso 1 · Instalar</p>
+    <h2>Instalarlo en tu repo en cuatro comandos</h2>
+    <div class="grid g2">
+      <div>
+        <h3>macOS / Git Bash</h3>
+<pre><span class="c"># 1. verificar el harness</span>
+./install/verify-governance.sh
+<span class="c"># 2. instalar en el producto</span>
+./install/install-into-project.sh ../mi-repo --with-ci
+cd ../mi-repo
+<span class="c"># 3. declarar tu stack (wizard)</span>
+.softlab/install/bootstrap-project.sh
+<span class="c"># 4. gates en cada commit</span>
+bash .softlab/install/install-hooks.sh</pre>
+      </div>
+      <div>
+        <h3>Windows (PowerShell 7)</h3>
+<pre>pwsh -File ./install/verify-governance.ps1
+pwsh -File ./install/install-into-project.ps1 `
+  -Target ..\mi-repo -WithCi
+cd ..\mi-repo
+pwsh -File .softlab/install/bootstrap-project.ps1
+pwsh -File .softlab/install/install-hooks.ps1</pre>
+        <p class="muted" style="margin-top:12px">No pisa tu <code>AGENTS.md</code>, <code>CLAUDE.md</code> ni <code>.claude/settings.json</code>. No hace commits: revisa el diff y commitea.</p>
+      </div>
+    </div>
+    <p class="footer-note">Guía completa: docs/installation-guide.md</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" aria-label="Perfil">
+    <p class="kicker">Paso 2 · Configurar</p>
+    <h2>El perfil le dice al harness cómo es tu proyecto</h2>
+    <div class="grid g2">
+<pre><span class="c"># .softlab/team-bootstrap/project-profile.local.yml</span>
+active_layers: [backend, frontend]
+runtime:
+  backend: dotnet-core
+  frontend: nextjs
+repos:
+  - name: product-web
+    url: env:PRODUCT_WEB_DIR
+    layers: [frontend]
+verification:
+  build_cmd: "&lt;tu build&gt;"
+  test_cmd: "&lt;tus pruebas&gt;"
+  lint_cmd: "&lt;tu lint&gt;"</pre>
+      <ul class="clean">
+        <li><b>No se versiona:</b> contiene rutas de tu máquina.</li>
+        <li><b>Rutas por variable de entorno</b>, nunca absolutas.</li>
+        <li><b>Variantes por SO</b> con <code>test_cmd_unix</code> / <code>test_cmd_windows</code>.</li>
+        <li><b>Valídalo:</b> <code>verify-governance --profile</code> y <code>run-quality-gates</code>.</li>
+        <li><b>Hermes (opcional):</b> base de conocimiento para <code>/enrich</code>. Si no está conectado, el agente pregunta si lo quieres usar y guarda el token en <code>~/.softlab/hermes.env</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" aria-label="Abrir con IA">
+    <p class="kicker">Paso 3 · Abrir con tu IA</p>
+    <h2>Las mismas reglas llegan a todas las herramientas</h2>
+    <table>
+      <tr><th>Herramienta</th><th>Lee</th></tr>
+      <tr><td>Claude Code</td><td><code>CLAUDE.md</code> + <code>.claude/</code>: skills <code>/enrich</code>, <code>/ftd</code>, <code>/feature</code>…, subagentes, reglas y hooks</td></tr>
+      <tr><td>Codex · Aider · genéricos</td><td><code>AGENTS.md</code> (fuente de verdad) y prompts en <code>adapters/out/codex-prompts/</code></td></tr>
+      <tr><td>Cursor</td><td><code>.cursorrules</code>, <code>.cursor/rules/</code>, <code>.cursor/agents/</code></td></tr>
+      <tr><td>GitHub Copilot · Gemini CLI</td><td><code>.github/copilot-instructions.md</code> · <code>GEMINI.md</code></td></tr>
+      <tr><td>Windsurf · Cline · Continue</td><td><code>.windsurfrules</code> · <code>.clinerules</code> · <code>.continue/rules/</code></td></tr>
+      <tr><td>Cualquier otra</td><td>Pega <code>prompts/neutral-agent-contract.md</code></td></tr>
+    </table>
+    <p class="footer-note">Primera vez en Claude Code: reinicia la sesión en la raíz del repo y corre <b>/onboarding</b>.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide dense" aria-label="Carriles">
+    <p class="kicker">Antes de pedir algo</p>
+    <h2>Cada petición toma un carril y un recorrido</h2>
+    <div class="grid g4">
+      <div class="card blue"><h3>Respuesta</h3><p>Explicar, comparar, auditar, revisar. Solo lectura: no crea archivos.</p></div>
+      <div class="card teal"><h3>Descubrimiento</h3><p>Enriquecer y estimar para cotizar, sin código. <code>/enrich</code> + <code>/estimate</code>.</p></div>
+      <div class="card green"><h3>FTD</h3><p>Bug, ajuste o historia pequeña en una capa. Un solo <code>ftd.md</code>.</p></div>
+      <div class="card yellow"><h3>Contrato</h3><p>Multi-capa, API, datos, auth o &gt; 2 días. CP0-CP5 o ai-specs.</p></div>
+    </div>
+    <p class="muted" style="margin-top:12px"><b>Un FTD escala a Contrato si</b> toca más de una capa · crea o cambia un contrato · cambia esquema o migraciones · toca auth o datos sensibles · agrega una dependencia · amerita un ADR · supera 2 días.</p>
+    <h3>Solicitud rápida</h3>
+    <div class="flow">
+      <span class="step hl">/ftd · Claridad</span><span class="arrow">→</span>
+      <span class="step">RED → GREEN</span><span class="arrow">→</span>
+      <span class="step">/qa-validate</span><span class="arrow">→</span>
+      <span class="step">/trust5</span>
+    </div>
+    <h3>Historia o requerimiento</h3>
+    <div class="flow">
+      <span class="step hl">/enrich</span><span class="arrow">→</span>
+      <span class="step">PO aprueba · LISTA</span><span class="arrow">→</span>
+      <span class="step">/test-plan</span><span class="arrow">→</span>
+      <span class="step">/feature o ai-specs</span><span class="arrow">→</span>
+      <span class="step">RED → GREEN</span><span class="arrow">→</span>
+      <span class="step">/qa-validate</span><span class="arrow">→</span>
+      <span class="step">/document</span><span class="arrow">→</span>
+      <span class="step">/trust5</span>
+    </div>
+    <h3>Solo cotizar</h3>
+    <div class="flow">
+      <span class="step hl">/enrich</span><span class="arrow">→</span>
+      <span class="step">/estimate</span><span class="arrow">→</span>
+      <span class="step">expediente para el PO o cliente</span>
+    </div>
+    <p class="footer-note">El agente declara el carril en una línea; tú puedes pedir otro.</p>
+  </section>
+
+
+  <!-- 7 -->
+  <section class="slide" aria-label="Enriquecer">
+    <p class="kicker">Descubrimiento</p>
+    <h2>/enrich: una historia que se puede construir</h2>
+    <div class="grid g2">
+      <div>
+<pre>.softlab/install/scaffold-feature.sh \
+  --story pago-con-qr
+<span class="c"># -> work/stories/&lt;fecha&gt;-pago-con-qr.md</span>
+
+<span class="c"># en Claude Code</span>
+/enrich work/stories/&lt;fecha&gt;-pago-con-qr.md
+/estimate   <span class="c"># opcional, para cotizar</span>
+
+<span class="c"># gate antes del código (Contrato)</span>
+.softlab/install/verify-story.sh \
+  work/stories/&lt;fecha&gt;-pago-con-qr.md</pre>
+      </div>
+      <ul class="clean">
+        <li>Preguntas por categoría, cada una con su recomendación.</li>
+        <li>Estado del diseño, criterios de aceptación y escenarios (incluye UAT).</li>
+        <li>Datos de prueba por escenario; si no existen, la IA los simula (<code>Simulado IA</code>).</li>
+        <li>Lo que falta se <b>propone</b>, nunca se inventa como hecho.</li>
+        <li>Solo el PO aprueba, con cita textual y canal. Entonces: <b>Readiness: LISTA</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" aria-label="Hermes">
+    <p class="kicker">Descubrimiento · contexto</p>
+    <h2>Hermes: el conocimiento que /enrich consulta</h2>
+    <div class="grid g2">
+      <div>
+        <table>
+          <tr><th>Modo</th><th>Qué consulta /enrich</th></tr>
+          <tr><td><code>workspace+hermes</code></td><td>Los repos del workspace y Hermes, con los nombres exactos de esos repos</td></tr>
+          <tr><td><code>workspace</code></td><td>Solo los repos y archivos del workspace</td></tr>
+          <tr><td><code>ask</code></td><td>Pregunta en cada historia cuál usar (recomendado)</td></tr>
+        </table>
+        <ul class="clean" style="margin-top:12px">
+          <li>Devuelve preguntas, criterios, reglas, riesgos, escenarios y datos de prueba <b>como borrador</b>; la respuesta íntegra queda en <code>work/stories/&lt;fecha&gt;-&lt;slug&gt;.hermes.json</code>.</li>
+          <li>Solo cuentan las fuentes que Hermes declara consultadas (rama y commit). Un HTTP 200 no prueba nada.</li>
+          <li>Opcional: sin Hermes, <code>/enrich</code> trabaja con el workspace.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conectarlo</h3>
+        <ol class="clean">
+          <li><b>Desde el chat:</b> si no está configurado, el agente pregunta si lo quieres usar, pide URL y token y lo guarda por stdin. Nunca lo repite.</li>
+          <li><b>O en tu terminal</b> (token oculto, no queda en el chat):</li>
+        </ol>
+<pre><span class="c"># URL y token</span>
+.softlab/install/setup-hermes.sh
+<span class="c"># activar en el proyecto</span>
+.softlab/install/configure-knowledge.sh \
+  &lt;perfil&gt; --hermes
+<span class="c"># verificar conexión (/health)</span>
+.softlab/install/hermes-enrich.sh --check</pre>
+        <p class="muted">El token vive solo en <code>~/.softlab/hermes.env</code> (permisos 600) o en <code>HERMES_URL</code> / <code>HERMES_BRIDGE_TOKEN</code>; nunca en el repo, el perfil ni el expediente. Windows: <code>.ps1</code> con <code>-Hermes</code>, <code>-Check</code>.</p>
+      </div>
+    </div>
+    <p class="footer-note">Detalle: docs/hermes-integration.md</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide dense" aria-label="FTD">
+    <p class="kicker">Carril FTD · tests primero</p>
+    <h2>Un bug o ajuste en un solo documento, rojo antes que verde</h2>
+    <div class="grid g2">
+<pre>.softlab/install/scaffold-feature.sh \
+  --ftd fix-discount-rounding
+
+<span class="c"># o en Claude Code</span>
+/ftd corregir redondeo del descuento</pre>
+      <ol class="clean">
+        <li><b>Claridad:</b> solicitud, entendimiento, "Hecho cuando" y preguntas respondidas.</li>
+        <li><b>Intención, alcance y escalamiento</b> antes de tocar código.</li>
+        <li><b>Checklist en pares:</b> <code>T01-test</code> y <code>T01-impl</code>.</li>
+        <li><b>RED</b> → implementación mínima → <b>GREEN</b>, con la salida registrada.</li>
+        <li><b>TRUST 5</b> de alcance FTD y validación <code>--strict</code>.</li>
+      </ol>
+    </div>
+    <table style="margin-top:12px">
+      <tr><th>Tarea</th><th>Fase</th><th>Comando</th><th>Salida observada</th></tr>
+      <tr class="row-red"><td>T01</td><td>RED</td><td><code>&lt;test_cmd&gt;</code></td><td>1 failing: expected 10.50, got 10.49</td></tr>
+      <tr class="row-green"><td>T01</td><td>GREEN</td><td><code>&lt;test_cmd&gt;</code></td><td>48 passing, 0 failing</td></tr>
+    </table>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card red"><h3>Bug = prueba</h3><p>Primero una prueba que lo reproduce; después el arreglo.</p></div>
+      <div class="card yellow"><h3>No adaptes la prueba</h3><p>Para pasar a verde cambia la implementación, no la expectativa.</p></div>
+      <div class="card green"><h3>Excepción declarada</h3><p>Solo docs, config o visual: <code>Excepcion TDD: &lt;razón&gt;</code>.</p></div>
+    </div>
+    <p class="footer-note">Ejemplo completo: examples/ftd-fix-discount-rounding/</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" aria-label="CP0-CP5">
+    <p class="kicker">Carril Contrato</p>
+    <h2>CP0-CP5: contrato antes de código</h2>
+    <div class="grid g3">
+      <div class="card blue"><h3>CP0 Intake</h3><p>Problema, usuarios y la historia LISTA que lo respalda.</p></div>
+      <div class="card blue"><h3>CP1 Requisitos</h3><p>Requisitos, reglas y riesgos.</p></div>
+      <div class="card blue"><h3>CP2 Spec</h3><p>El contrato: AC verificables, API, datos. Frontera del código.</p></div>
+      <div class="card teal"><h3>CP3 Plan</h3><p>Tareas por capa en pares test/impl y Repo Paths.</p></div>
+      <div class="card green"><h3>CP4 Validación</h3><p>Evidencia RED/GREEN, QA, OpenAPI vs SPEC.</p></div>
+      <div class="card yellow"><h3>CP5 Cierre</h3><p>TRUST 5, lecciones y siguiente paso.</p></div>
+    </div>
+<pre style="margin-top:16px">.softlab/install/scaffold-feature.sh mi-feature     <span class="c"># o /feature en Claude Code</span></pre>
+  </section>
+
+
+  <!-- 11 -->
+  <section class="slide" aria-label="QA y cierre">
+    <p class="kicker">QA y cierre</p>
+    <h2>Validar, documentar y cerrar con evidencia</h2>
+    <div class="grid g3">
+      <div class="card teal"><h3>/test-plan</h3><p>Matriz AC → caso → nivel (unit, integration, e2e, manual) antes de implementar.</p></div>
+      <div class="card green"><h3>/qa-validate</h3><p>En vivo, solo evidencia o UAT. Genera <code>qa-dashboard.html</code> y decide <code>closed</code>, <code>closed_with_waiver</code> o <code>blocked</code>.</p></div>
+      <div class="card blue"><h3>/document</h3><p>Guía de usuario, notas de versión, API y runbook desde lo aprobado y lo construido.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card yellow"><h3>/ui-from-design</h3><p>Diseño aprobado → UI reutilizando el design system, con estados y accesibilidad.</p></div>
+      <div class="card red"><h3>/trust5</h3><p>El gate final, con evidencia ejecutada. Nunca declarativo.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide dense" aria-label="Gates">
+    <p class="kicker">Lo que te protege</p>
+    <h2>Gates automáticos y lo que el agente no decide solo</h2>
+    <table class="compact">
+      <tr><th>Gate</th><th>Detiene…</th><th>Corre en</th></tr>
+      <tr><td><code>verify-neutral-package</code></td><td>Binarios, SQL o nombres bloqueados en el paquete</td><td>pre-commit · CI</td></tr>
+      <tr><td><code>verify-governance --strict</code></td><td>Features sin evidencia RED/GREEN, sin Claridad o sin historia LISTA</td><td>local · CI</td></tr>
+      <tr><td><code>verify-story</code></td><td>Desarrollo sobre una historia que no está LISTA</td><td>antes del código</td></tr>
+      <tr><td><code>build-adapters --check</code></td><td>Reglas editadas a mano que divergen de la fuente</td><td>pre-commit · CI</td></tr>
+      <tr><td>Hooks de Claude Code</td><td>Editar generados, escribir secretos, cerrar con el paquete roto; pide confirmar comandos irreversibles</td><td>en cada edición, comando y turno</td></tr>
+      <tr><td><code>run-quality-gates</code></td><td>Build, pruebas o lint de tu stack en rojo</td><td>local · CI</td></tr>
+    </table>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card red">
+        <h3>Guard de comandos: lo irreversible lo confirma una persona</h3>
+        <p>Antes de cada comando en Bash o PowerShell, Claude Code se detiene y pide confirmar (nunca bloquea): <code>git push --force</code>, <code>reset --hard</code>, <code>clean -f</code>, <code>checkout .</code>, <code>--no-verify</code>, <code>branch -D</code>; <code>rm -rf</code> o <code>Remove-Item -Recurse -Force</code> sobre raíz, home o proyecto; <code>curl | bash</code>, <code>iwr | iex</code>, <code>dd</code>, <code>mkfs</code>; SQL vía cliente de BD: <code>DROP</code>, <code>TRUNCATE</code>, <code>DELETE</code>/<code>UPDATE</code> sin <code>WHERE</code>.</p>
+      </div>
+      <div class="card yellow">
+        <h3>No decidir lo no pedido</h3>
+        <p>Una mejora, endurecimiento de seguridad o comportamiento que nadie pidió <b>no se implementa</b>: queda en el documento de la feature como decisión pendiente, con qué, por qué y recomendación.</p>
+        <p style="margin-top:6px">Un requisito pedido tampoco se omite "por seguridad": se explica el riesgo y se pregunta.</p>
+        <p style="margin-top:6px"><b>Cómo decide el guard:</b> solo juzga lo que se ejecuta (<code>echo "git reset --hard"</code> no cuenta; <code>bash -c</code> y <code>eval</code> sí). Script determinista, sin costo de modelo, Windows y macOS. Se apaga con <code>SOFTLAB_BASH_GUARD=off</code> en la máquina, no desde el repo.</p>
+      </div>
+    </div>
+    <p class="footer-note">Detalle: docs/command-guard.md</p>
+  </section>
+
+
+  <!-- 13 -->
+  <section class="slide" aria-label="Buenas prácticas">
+    <p class="kicker">Buenas prácticas</p>
+    <h2>Hazlo así</h2>
+    <div class="grid g2">
+      <div class="card green">
+        <h3>Sí</h3>
+        <ul class="clean">
+          <li>Empezar con <code>/onboarding</code> y el carril declarado.</li>
+          <li>Pedir con contexto: qué, para quién y "hecho cuando".</li>
+          <li>Responder las preguntas de Claridad antes del código.</li>
+          <li>Editar reglas y skills solo en <code>*-neutral/</code> y regenerar.</li>
+          <li>Commitear la evidencia junto con el código.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>No</h3>
+        <ul class="clean">
+          <li>Pegar datos reales o nombres de clientes en el chat, o tokens en archivos o chats compartidos.</li>
+          <li>Editar <code>.claude/</code> o bloques <code>softlab:workflow</code> a mano.</li>
+          <li>Saltarse un gate porque "es pequeño": se repara, no se omite.</li>
+          <li>Guardar documentación del producto en <code>.softlab/</code>.</li>
+          <li>Marcar una tarea hecha sin la salida observada.</li>
+          <li>Implementar una mejora que nadie pidió, o quitar un requisito "por seguridad".</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide dense" aria-label="Chuleta">
+    <p class="kicker">Chuleta y referencias</p>
+    <h2>Comandos del día a día y dónde aprender más</h2>
+<pre style="font-size:12.5px;line-height:1.45"><span class="c"># en el repo de producto; en Windows usa pwsh -File ... .ps1 con -Parametros</span>
+.softlab/install/scaffold-feature.sh --story &lt;slug&gt;      <span class="c"># expediente de historia</span>
+.softlab/install/scaffold-feature.sh --ftd &lt;slug&gt;        <span class="c"># FTD</span>
+.softlab/install/scaffold-feature.sh &lt;slug&gt;              <span class="c"># feature CP0-CP5</span>
+.softlab/install/scaffold-ai-spec.sh &lt;cambio&gt;            <span class="c"># ai-specs</span>
+.softlab/install/verify-story.sh work/stories/&lt;archivo&gt;.md
+.softlab/install/verify-governance.sh .softlab --feature work/features/&lt;carpeta&gt; --strict
+.softlab/install/run-quality-gates.sh .softlab/team-bootstrap/project-profile.local.yml .
+.softlab/install/build-features-dashboard.sh             <span class="c"># avance CP0-CP5</span>
+.softlab/install/hermes-enrich.sh --check                <span class="c"># si usas Hermes</span></pre>
+    <p class="muted" style="margin-top:8px">Skills: <code>/onboarding</code> <code>/enrich</code> <code>/estimate</code> <code>/test-plan</code> <code>/ftd</code> <code>/feature</code> <code>/intake</code> <code>/spec</code> <code>/adr</code> <code>/ui-from-design</code> <code>/qa-validate</code> <code>/document</code> <code>/trust5</code></p>
+    <table class="refs">
+      <tr><td><code>docs/installation-guide.md</code></td><td>Instalación paso a paso, actualización y problemas comunes</td><td><code>docs/reference.md</code></td><td>Inventario completo: skills, agentes, reglas, scripts, gates</td></tr>
+      <tr><td><code>docs/work-lanes.md</code></td><td>Carriles con recorridos</td><td><code>docs/harness-flow.md</code></td><td>Flujo historia → pruebas → desarrollo → QA</td></tr>
+      <tr><td><code>docs/story-readiness.md</code></td><td>Historia LISTA y banco de preguntas</td><td><code>docs/hermes-integration.md</code></td><td>Hermes: modos, conexión, seguridad y códigos de salida</td></tr>
+      <tr><td><code>docs/command-guard.md</code></td><td>Guard de comandos y decisiones no pedidas</td><td><code>examples/</code></td><td>Ejemplos ficticios resueltos</td></tr>
+      <tr><td><code>OPEN_ME_FIRST.html</code></td><td>Ruta por área e IDE</td><td></td><td></td></tr>
+    </table>
+  </section>
+
+
+</main>
+<nav class="controls" aria-label="Navegación">
+  <button type="button" id="prev" aria-label="Anterior">←</button>
+  <span id="counter">1 / 1</span>
+  <button type="button" id="next" aria-label="Siguiente">→</button>
+  <button type="button" id="theme" aria-label="Cambiar tema">◐</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var current = 0;
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === current); });
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+    if (history.replaceState) { history.replaceState(null, '', '#' + (current + 1)); }
+    fit(slides[current]);
+  }
+
+  // En pantallas bajas, reduce el contenido de la diapositiva activa hasta que quepa (mínimo 75 %);
+  // en pantallas normales y en el teléfono (donde se desplaza) no cambia nada.
+  function fit(s) {
+    var kids = Array.prototype.slice.call(s.children);
+    kids.forEach(function (k) { k.style.zoom = ''; });
+    if (window.innerWidth <= 760) { return; }
+    var cs = getComputedStyle(s);
+    var pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    for (var n = 0; n < 3 && s.scrollHeight > s.clientHeight; n++) {
+      var z = parseFloat(kids[0].style.zoom || '1');
+      z = Math.max(0.75, z * (s.clientHeight - pad) / (s.scrollHeight - pad));
+      kids.forEach(function (k) { k.style.zoom = String(z); });
+      if (z === 0.75) { break; }
+    }
+  }
+  window.addEventListener('resize', function () { fit(slides[current]); });
+
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('theme').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(slides.length - 1); }
+  });
+  document.getElementById('deck').addEventListener('click', function (e) {
+    if (e.target.closest('pre, table, code, a')) { return; }
+    show(current + 1);
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+name: android-architect
+version: 1.0.0
+description: "Guides Android features using Kotlin, Compose, Clean Architecture, TDD, local state and mobile security."
+author: "Softlab"
+license: "MIT"

@@ -1,0 +1,15 @@
+# Lista negra de terminos NO neutrales (PLANTILLA).
+#
+# Copia este archivo a:  install/neutral-blocklist.txt
+# y agrega un termino por linea: clientes, repos, personas, productos internos.
+#
+# IMPORTANTE: neutral-blocklist.txt contiene nombres reales, por eso NO debe
+# compartirse ni incluirse en el paquete entregable. Agregalo a .gitignore.
+#
+# Lineas que empiezan con # se ignoran.
+#
+# Ejemplos (genericos, reemplazalos por los tuyos):
+# nombre-cliente
+# nombre-producto-interno
+# nombre-repositorio
+# usuario.persona

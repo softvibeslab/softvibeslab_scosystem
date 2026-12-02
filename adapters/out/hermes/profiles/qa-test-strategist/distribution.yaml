@@ -1,0 +1,5 @@
+name: qa-test-strategist
+version: 1.0.0
+description: "Builds QA strategy, acceptance criteria, characterization tests, regression scope and evidence plans."
+author: "Softlab"
+license: "MIT"

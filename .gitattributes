@@ -1,0 +1,27 @@
+# Reproducible text checkouts on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Explicit text formats used by the ecosystem.
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.drawio text eol=lf
+*.sql -text
+
+# Windows launchers need CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary artifacts must never be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.zip binary

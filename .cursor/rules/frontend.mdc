@@ -1,0 +1,19 @@
+---
+description: Contexto de capa frontend web del Softlab (cualquier framework UI).
+globs: ["**/*.razor", "**/Pages/**", "**/Components/**", "**/*.tsx", "**/app/**/page.tsx", "**/components/**", "**/*.vue", "**/views/**"]
+alwaysApply: false
+---
+
+# Capa frontend (auto-attach por ruta)
+
+Estas en la capa **frontend** (`web-ui` generico; tu framework en el perfil).
+
+Antes de implementar:
+
+- Contrato y gates: `layer-packs/frontend/QUICKSTART.md`.
+- Lee `runtime.frontend` en `team-bootstrap/project-profile.local.yml`.
+- Guia opcional: `examples/stack-guides/` (Next.js, Blazor, etc. segun tu runtime).
+- Solo payload del contrato; sin acceso directo a BD.
+
+Gates: estados UI completos, accesibilidad basica, contrato API, sin secretos en cliente, TRUST 5.
+Agente: `frontend-ui-specialist`.

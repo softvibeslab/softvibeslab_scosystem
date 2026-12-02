@@ -1,0 +1,18 @@
+---
+description: Contexto de capa Android nativa del Softlab (Kotlin/Compose u otro runtime android).
+globs: ["**/android/**", "**/app/src/main/**", "**/*.kt", "**/compose/**"]
+alwaysApply: false
+---
+
+# Capa Android (auto-attach por ruta)
+
+Estas en la capa **android**.
+
+Antes de implementar:
+
+- Gates: `layer-packs/android/QUICKSTART.md`, `LAYER_PROFILE.yml`.
+- Lee `runtime.android` en `team-bootstrap/project-profile.local.yml` (p. ej. `kotlin-compose`).
+- Contrato API (CP2) como frontera; persistencia local segun `DATABASE_CONTEXT.md`.
+
+Gates: arquitectura por capas, pruebas, storage seguro, TRUST 5.
+Agentes: `android-architect`, `mobile-architect`.

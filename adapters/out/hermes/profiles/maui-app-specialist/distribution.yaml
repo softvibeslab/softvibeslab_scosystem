@@ -1,0 +1,5 @@
+name: maui-app-specialist
+version: 1.0.0
+description: "Guides .NET MAUI features with MVVM, platform adapters, API clients, local storage and cross-platform validation."
+author: "Softlab"
+license: "MIT"

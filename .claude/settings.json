@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash install/hooks/claude/run-hook.sh pretooluse-guard"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash install/hooks/claude/run-hook.sh pretooluse-bash-guard"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash install/hooks/claude/run-hook.sh posttooluse-remind"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash install/hooks/claude/run-hook.sh stop-gate",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "PowerShell(pwsh -NoProfile -File install/verify-neutral-package.ps1)",
+      "PowerShell(\"TRUST\" | Out-File -Encoding utf8 $env:TEMP\\\\bl.txt; pwsh -NoProfile -File install/verify-neutral-package.ps1 -BlocklistFile $env:TEMP\\\\bl.txt 2>&1 | Select-Object -First 6; Remove-Item $env:TEMP\\\\bl.txt)",
+      "PowerShell(\"2`n3\" | pwsh -NoProfile -File install/start-onboarding.ps1 2>&1 | Select-Object -Last 4; \"--- profile.local.json ---\"; Get-Content onboarding/generated/profile.local.json; Remove-Item -Recurse -Force onboarding/generated)",
+      "Bash(bash install/verify-governance.sh .)",
+      "Bash(bash install/verify-neutral-package.sh .)",
+      "Bash(grep -v ':0$')",
+      "Bash(bash install/scaffold-feature.sh demo-feature 2026-06-10)",
+      "Bash(bash install/verify-governance.sh . --feature work/features/2026-06-10-demo-feature)",
+      "Bash(bash install/verify-governance.sh . --feature examples/feature-daily-sales-dataset)",
+      "Bash(grep -v 'neutral-copilot-contract.md$')",
+      "Bash(bash -n install/verify-governance.sh)",
+      "Bash(bash install/verify-governance.sh . --profile team-bootstrap/project-profile.local.example.yml)",
+      "Bash(printf 'active_layers:\\\\n  - backend\\\\n  - data\\\\nruntime:\\\\n  backend: node\\\\n')",
+      "Bash(bash install/verify-governance.sh . --profile /tmp/bad-profile.yml)",
+      "Bash(rm -f /tmp/bad-profile.yml)",
+      "Bash(rm -rf /tmp/prod)",
+      "Bash(mkdir -p /tmp/prod)",
+      "Bash(bash install/install-into-project.sh /tmp/prod)",
+      "Read(//tmp/prod/.softlab/**)",
+      "Bash(bash /tmp/prod/.softlab/install/bootstrap-project.sh --name \"P\" --layers backend,frontend --runtime backend=dotnet-core,python --runtime frontend=blazor --out /tmp/prod/.softlab/team-bootstrap/project-profile.local.yml)",
+      "Bash(bash /tmp/prod/.softlab/install/verify-governance.sh /tmp/prod/.softlab --profile /tmp/prod/.softlab/team-bootstrap/project-profile.local.yml)",
+      "WebFetch(domain:github.com)",
+      "Bash(uv --version)",
+      "Bash(pipx --version)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(uv tool *)"
+    ]
+  }
+}

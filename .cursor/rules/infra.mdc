@@ -1,0 +1,18 @@
+---
+description: Contexto de capa infra del Softlab (IaC, plataforma; cualquier runtime).
+globs: ["**/*.tf", "**/*.bicep", "**/pulumi/**", "**/helm/**", "**/k8s/**", "**/*.yaml", "**/infra/**", "**/deploy/**"]
+alwaysApply: false
+---
+
+# Capa infra (auto-attach por ruta)
+
+Estas en la capa **infra** (`iac-platform` generico; tu stack en el perfil).
+
+Antes de implementar:
+
+- Contrato y gates: `layer-packs/infra/QUICKSTART.md`.
+- Lee `runtime.infra` en `team-bootstrap/project-profile.local.yml` (terraform | pulumi | bicep | ...).
+- No expongas secretos ni endpoints reales; externaliza credenciales.
+
+Gates: IaC revisado, secretos externalizados, aprovisionamiento reproducible, rollback probado, TRUST 5.
+Agente: `devops-release`.

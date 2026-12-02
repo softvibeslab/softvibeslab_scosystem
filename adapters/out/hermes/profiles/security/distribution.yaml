@@ -1,0 +1,5 @@
+name: security
+version: 1.0.0
+description: "Reviews privacy, secrets, logs, storage, transport security, threat modeling and hardening across any layer (backend, frontend, mobile, data, infra)."
+author: "Softlab"
+license: "MIT"

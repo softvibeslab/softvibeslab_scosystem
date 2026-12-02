@@ -1,0 +1,33 @@
+# Lista negra con nombres reales: NO debe compartirse en el paquete neutral.
+install/neutral-blocklist.txt
+
+# Perfiles locales generados por el onboarding.
+onboarding/generated/
+
+# Trabajo real del equipo (features en curso). No se versiona en el paquete neutral;
+# cada equipo lo lleva en su propio repo de producto. Ver install/install-into-project.*
+work/
+
+# Perfil del equipo con datos reales (repos, responsables). Mantener fuera del paquete neutral.
+team-bootstrap/project-profile.local.yml
+
+# Changes reales de ai-specs (solo viaja la plantilla _template/).
+ai-specs/changes/*
+!ai-specs/changes/_template/
+
+# Configuracion local de Claude Code (por usuario).
+.claude/settings.local.json
+
+# Grafos de graphify: se versionan como documentacion; solo cache, backups y estado local quedan fuera.
+**/graphify-out/cache/
+**/graphify-eco/cache/
+**/graphify-eco/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+**/graphify-eco/manifest.json
+**/graphify-eco/.graphify_root
+
+# Bundles generados por install/package-bundle.*
+dist/
+
+# Bytecode de Python.
+__pycache__/
+*.pyc

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capacitación ecosistema por capa</title>
+  <style>
+    :root {
+      --ink: #071b4d;
+      --muted: #52657e;
+      --line: #dce6f3;
+      --blue: #1b66d8;
+      --green: #2c8c47;
+      --red: #d31c2d;
+      --violet: #6d2eb7;
+      --panel: #fff;
+      --soft: #f7fbff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; }
+    .page { min-height: 100vh; padding: 36px clamp(18px, 4vw, 58px); }
+    header { border-left: 10px solid var(--blue); padding-left: 24px; margin-bottom: 30px; }
+    h1 { margin: 0; font-size: clamp(36px, 5vw, 72px); line-height: 1.02; letter-spacing: 0; }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: clamp(17px, 2vw, 25px); line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 26px;
+      min-height: 248px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-left: 7px solid var(--blue);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 14px 34px rgba(20, 54, 96, 0.08);
+    }
+    .card:nth-child(2) { border-left-color: var(--green); }
+    .card:nth-child(3) { border-left-color: var(--red); }
+    .card:nth-child(4) { border-left-color: var(--violet); }
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(27, 102, 216, 0.12);
+      color: var(--blue);
+      font-size: 36px;
+      font-weight: 900;
+      align-self: center;
+    }
+    .card:nth-child(2) .icon { background: rgba(44, 140, 71, 0.12); color: var(--green); }
+    .card:nth-child(3) .icon { background: rgba(211, 28, 45, 0.12); color: var(--red); }
+    .card:nth-child(4) .icon { background: rgba(109, 46, 183, 0.12); color: var(--violet); }
+    h2 { margin: 0 0 16px; font-size: clamp(27px, 3vw, 39px); line-height: 1.12; letter-spacing: 0; }
+    ul { margin: 0; padding-left: 20px; color: var(--ink); font-size: clamp(16px, 1.7vw, 22px); line-height: 1.45; }
+    li + li { margin-top: 10px; }
+    .critical {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--red);
+      color: white;
+      font-size: 16px;
+      vertical-align: middle;
+    }
+    .chips { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 28px; max-width: 980px; margin: 32px auto 26px; }
+    .chip {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      font-weight: 850;
+      font-size: 20px;
+    }
+    .chip span {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(27, 102, 216, 0.12);
+      color: var(--blue);
+      font-weight: 900;
+    }
+    .chip:nth-child(2) span { background: rgba(44, 140, 71, 0.12); color: var(--green); }
+    .chip:nth-child(3) span { background: rgba(109, 46, 183, 0.12); color: var(--violet); }
+    .footer {
+      padding: 22px 28px;
+      border-radius: 8px;
+      background: #052f62;
+      color: white;
+      font-size: clamp(20px, 2.6vw, 33px);
+      font-weight: 850;
+    }
+    @media (max-width: 1050px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .card { grid-template-columns: 1fr; }
+      .chips { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Capacitación ecosistema asistiendo desarrollos</h1>
+      <p class="subtitle">Formación end-to-end para robustecer backend, frontend, Android y MAUI con seguridad, multi-agentes y automatización basada en JSON.</p>
+    </header>
+
+    <section class="grid" aria-label="Plan de capacitación por capa">
+      <article class="card">
+        <span class="icon">EDU</span>
+        <div>
+          <h2>1. Capacitación end-to-end</h2>
+          <ul>
+            <li>Acompañamiento a desarrolladores por capa.</li>
+            <li>Ajuste de skills, plantillas y prompts reutilizables.</li>
+            <li>Proceso: análisis - construcción - validación - documentación.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="icon">AND</span>
+        <div>
+          <h2>2. Android más robusto</h2>
+          <ul>
+            <li>Buenas prácticas Kotlin, Compose, Clean Architecture y TDD.</li>
+            <li>Integración, mantenibilidad y pruebas instrumentadas.</li>
+            <li>Base técnica lista para escalar.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="icon">SEC</span>
+        <div>
+          <h2>3. Seguridad verificada <span class="critical">Crítico</span></h2>
+          <ul>
+            <li>Multi-agentes revisan seguridad y calidad.</li>
+            <li>Validación de secretos, flujos sensibles y riesgos.</li>
+            <li>Prevención antes de producción.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="icon">JSON</span>
+        <div>
+          <h2>4. UI y datos dinámicos</h2>
+          <ul>
+            <li>Lógica gobernada por contrato de datos.</li>
+            <li>Diseño automático basado en JSON.</li>
+            <li>Interfaces dinámicas, parametrizables y trazables.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="chips" aria-label="Resultados esperados">
+      <div class="chip"><span>1</span>Skills fortalecidos</div>
+      <div class="chip"><span>2</span>Módulo escalable</div>
+      <div class="chip"><span>3</span>Seguridad reforzada</div>
+    </section>
+
+    <section class="footer">ai-specs + capacitación + seguridad + automatización - ecosistema más robusto y repetible</section>
+  </main>
+</body>
+</html>

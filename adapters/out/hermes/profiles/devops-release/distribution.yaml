@@ -1,0 +1,5 @@
+name: devops-release
+version: 1.0.0
+description: "Handles package validation, release readiness, CI/CD, artifact integrity, checksums and rollback evidence."
+author: "Softlab"
+license: "MIT"

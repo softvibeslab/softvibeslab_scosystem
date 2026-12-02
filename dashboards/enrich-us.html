@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENRICH-US - Conversación a Epic ejecutable</title>
+  <style>
+    :root {
+      --ink: #071b4d;
+      --muted: #5b6b83;
+      --line: #dbe5f3;
+      --panel: #ffffff;
+      --soft: #f6faff;
+      --blue: #07549b;
+      --green: #1f8f52;
+      --red: #cc1f2f;
+      --yellow: #bf8c16;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); }
+    .page { min-height: 100vh; padding: 30px clamp(18px, 4vw, 48px); }
+    .tagline { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill { padding: 9px 14px; border-radius: 8px; background: var(--blue); color: white; font-weight: 800; }
+    h1 { max-width: 1100px; margin: 0 0 8px; font-size: clamp(34px, 5vw, 66px); line-height: 1.02; letter-spacing: 0; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); font-size: clamp(16px, 2vw, 22px); }
+    .pipeline { display: grid; grid-template-columns: 1fr 80px 1fr 80px 1fr; gap: 12px; align-items: stretch; }
+    .box {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      align-items: center;
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      box-shadow: 0 10px 26px rgba(18, 54, 94, 0.08);
+    }
+    .box:last-child { background: #f3fbf3; }
+    .badge { color: var(--blue); font-weight: 900; margin-bottom: 6px; }
+    .box h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 36px); line-height: 1.1; letter-spacing: 0; }
+    .box p { margin: 0; color: var(--muted); line-height: 1.4; }
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #e7f2ff;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 26px;
+    }
+    .arrow { display: grid; place-items: center; color: var(--blue); font-size: 54px; font-weight: 900; }
+    .result {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 18px 0;
+      padding: 24px;
+      border-radius: 8px;
+      background: #053467;
+      color: white;
+      box-shadow: 0 12px 30px rgba(5, 52, 103, 0.2);
+    }
+    .result .icon { background: rgba(255,255,255,0.12); color: white; }
+    .result b { display: block; margin-bottom: 8px; font-size: 22px; }
+    .result p { margin: 0; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.35; font-weight: 750; }
+    .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+    .metric {
+      min-height: 114px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .metric:hover,
+    .metric.active { transform: translateY(-2px); border-color: var(--blue); }
+    .metric strong { display: block; margin: 10px 0 5px; color: var(--blue); }
+    .metric span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .detail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .detail article {
+      min-height: 138px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .detail h3 { margin: 0 0 10px; font-size: 21px; }
+    .detail p, #metricDetail { margin: 0; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 1120px) {
+      .pipeline { grid-template-columns: 1fr; }
+      .arrow { min-height: 42px; transform: rotate(90deg); }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .detail { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .box, .result { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="tagline">
+      <span class="pill">PRIMERA ENTREGA - ENRICH-US</span>
+      <span class="pill">De conversación dispersa a especificación lista para tu backlog</span>
+    </div>
+    <h1>La IA convierte una transcripción técnica en un Epic ejecutable</h1>
+    <p class="subtitle">Caso neutral - backlog, alcance, reglas, criterios y riesgos convertidos en un artefacto gobernable.</p>
+
+    <section class="pipeline" aria-label="Flujo ENRICH-US">
+      <article class="box">
+        <span class="icon">01</span>
+        <div><div class="badge">01 - Entrada</div><h2>Transcripción y decisiones</h2><p>Conversación técnica sin estructura ejecutable.</p></div>
+      </article>
+      <div class="arrow">></div>
+      <article class="box">
+        <span class="icon">AI</span>
+        <div><div class="badge">02 - Ecosistema IA</div><h2>ENRICH-US</h2><p>Ordena, interpreta, separa hechos de supuestos y deja trazabilidad para desarrollo.</p></div>
+      </article>
+      <div class="arrow">></div>
+      <article class="box">
+        <span class="icon">03</span>
+        <div><div class="badge">03 - Salida</div><h2>Epic enriquecido</h2><p>Listo para descomponer en features, historias, tareas y pruebas.</p></div>
+      </article>
+    </section>
+
+    <section class="result">
+      <span class="icon">UP</span>
+      <div>
+        <b>Resultado de la primera parte</b>
+        <p>La transcripción deja de ser información informal y se transforma en alcance, reglas, criterios, requisitos no funcionales, casos borde, verificaciones, bloqueos y responsables.</p>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Dimensiones enriquecidas">
+      <article class="metric active" data-detail="Define qué problema se resuelve, para quién, con qué impacto y qué queda fuera del alcance inicial."><strong>Problema</strong><span>Claridad del objetivo</span></article>
+      <article class="metric" data-detail="Separa canales, plataformas, dependencias y límites técnicos para evitar promesas ambiguas."><strong>Alcance</strong><span>Plataformas y límites</span></article>
+      <article class="metric" data-detail="Captura políticas, cálculos, excepciones y reglas necesarias para que backend, frontend y mobile trabajen con el mismo contrato."><strong>Reglas</strong><span>Negocio y decisión</span></article>
+      <article class="metric" data-detail="Convierte expectativas en escenarios comprobables, incluyendo datos, resultado esperado y evidencia."><strong>Criterios</strong><span>Aceptación verificable</span></article>
+      <article class="metric" data-detail="Documenta rendimiento, seguridad, disponibilidad, accesibilidad, observabilidad y calidad esperada."><strong>NFR</strong><span>Calidad y operación</span></article>
+      <article class="metric" data-detail="Hace visibles riesgos, supuestos, dudas y dependencias que pueden bloquear la entrega."><strong>Riesgos</strong><span>Bloqueos visibles</span></article>
+      <article class="metric" data-detail="Sugiere pruebas, regresiones, datos y evidencias que QA necesita desde el inicio."><strong>QA</strong><span>Verificación sugerida</span></article>
+    </section>
+
+    <section class="detail">
+      <article><h3>Valor ejecutivo</h3><p>Acelera alineación, reduce ambigüedad y evita iniciar desarrollo con vacíos.</p></article>
+      <article><h3>Control</h3><p id="metricDetail">Define qué problema se resuelve, para quién, con qué impacto y qué queda fuera del alcance inicial.</p></article>
+      <article><h3>Siguiente paso</h3><p>Explorar - Features - Historias - Tareas - Evidencia.</p></article>
+    </section>
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll('.metric');
+    const detail = document.getElementById('metricDetail');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((item) => item.classList.remove('active'));
+        card.classList.add('active');
+        detail.textContent = card.dataset.detail;
+      });
+    });
+  </script>
+</body>
+</html>

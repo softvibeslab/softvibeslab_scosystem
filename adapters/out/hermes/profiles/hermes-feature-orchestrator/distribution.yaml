@@ -1,0 +1,5 @@
+name: hermes-feature-orchestrator
+version: 1.0.0
+description: "Runs a feature from intake to closure through CP0-CP5 with human approvals, specs, tasks, QA evidence and memory."
+author: "Softlab"
+license: "MIT"

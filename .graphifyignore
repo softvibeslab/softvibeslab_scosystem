@@ -1,0 +1,4 @@
+# Grafo del ecosistema (GRAPHIFY_OUT=graphify-eco): sin corpus de BD ni salidas propias.
+docs/ScriptDB/
+graphify-out/
+graphify-eco/

@@ -1,0 +1,16 @@
+layer: <backend|frontend|android|maui|otro>
+runtime: <runtime>
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - <agent-name>
+required_contracts:
+  - <contract-name>
+required_gates:
+  - <gate-name>
+  - trust5
+database_context:
+  mode: <curated_or_anonymized|payload_only>
+  direct_database_access: <true|false>
+  raw_sources_allowed: false
+outputs:
+  - <artifact>

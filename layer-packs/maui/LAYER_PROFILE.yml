@@ -1,0 +1,29 @@
+layer: maui
+runtime: dotnet-maui
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - maui-app-specialist
+  - backend-api-expert
+  - qa-test-strategist
+  - security
+required_contracts:
+  - mvvm_view_model_contract
+  - api_client_contract
+  - local_storage_contract
+  - platform_adapter_contract
+required_gates:
+  - mvvm_separation
+  - cross_platform_validation
+  - storage_security
+  - api_contract_match
+  - trust5
+database_context:
+  mode: curated_or_anonymized
+  direct_database_access: true
+  raw_sources_allowed: false
+outputs:
+  - view_model_contract
+  - platform_adapters
+  - local_storage_contract
+  - unit_tests
+  - per_platform_evidence

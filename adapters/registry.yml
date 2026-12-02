@@ -1,0 +1,78 @@
+# Registro extensible de adaptadores de IA del Softlab.
+# Fuente de verdad de reglas: AGENTS.md. Cada adaptador la resume para una herramienta.
+# Para agregar una IA nueva: copia adapters/_template.md, crea su archivo de reglas y
+# anade una entrada aqui. No se toca el core.
+
+source_of_truth: AGENTS.md
+
+# Reglas siempre activas de rules-neutral/ (gobernanza, carriles, TDD): install/build-adapters.*
+# las inyecta en el bloque generado `<!-- BEGIN softlab:workflow -->` de cada rules_file en
+# markdown/texto y genera .cursor/rules/softlab-workflow.mdc. Fuera del bloque, el adaptador es manual.
+
+agents:
+  - id: generic
+    rules_file: AGENTS.md
+    paste_anywhere: prompts/neutral-agent-contract.md
+    description: Cualquier IA sin adaptador dedicado (ChatGPT web/API, CLI, etc.). Pega el contrato.
+
+  - id: claude-code
+    rules_file: CLAUDE.md
+    generated_assets:
+      agents: .claude/agents/
+      skills: .claude/skills/
+      rules: .claude/rules/
+    # Generados desde agents-neutral/, skills-neutral/ y rules-neutral/ via install/build-adapters.*
+    # Hooks de enforcement (generados protegidos, anti-secretos, gate al cierre): install/hooks/claude/
+    description: Claude Code (CLI / IDE). Regenerar con install/build-adapters.*; -Check detecta drift.
+
+  - id: hermes
+    # Hermes Agent: un perfil (profile distribution) por agente neutral.
+    rules_file: AGENTS.md
+    generated_assets:
+      profiles: adapters/out/hermes/profiles/
+    # Generados desde agents-neutral/, skills-neutral/ y rules-neutral/ via install/build-hermes-profiles.*
+    description: Hermes Agent. Orquestadores y especialistas como perfiles instalables; guia docs/hermes-agents.md.
+
+  - id: codex
+    # Codex lee AGENTS.md nativamente; estos assets son prompts reutilizables.
+    rules_file: AGENTS.md
+    generated_assets:
+      prompts: adapters/out/codex-prompts/
+    description: OpenAI Codex (app, IDE o CLI). Prompts generados desde skills-neutral/ via install/build-adapters.*
+
+  - id: github-copilot
+    rules_file: .github/copilot-instructions.md
+    description: GitHub Copilot (VS Code, Visual Studio, JetBrains).
+
+  - id: cursor
+    rules_file: .cursorrules
+    rules_modern: .cursor/rules/softlab.mdc
+    generated_assets:
+      workflow_rules: .cursor/rules/softlab-workflow.mdc
+    description: Cursor (legacy .cursorrules y moderno .cursor/rules/*.mdc).
+
+  - id: windsurf
+    rules_file: .windsurfrules
+    description: Windsurf.
+
+  - id: gemini-cli
+    rules_file: GEMINI.md
+    description: Gemini CLI.
+
+  - id: cline
+    rules_file: .clinerules
+    description: Cline (VS Code).
+
+  - id: continue
+    rules_file: .continue/rules/softlab.md
+    description: Continue (VS Code / JetBrains).
+
+  - id: aider
+    rules_file: .aider.conf.yml
+    description: Aider (CLI). Carga AGENTS.md y el contrato via `read:`.
+
+# Plantilla para nuevas IAs (Amazon Q, Tabnine, Zed, JetBrains AI, etc.):
+#   - id: <slug>
+#     rules_file: <archivo de reglas que esa herramienta lee>
+#     description: <herramienta>
+# Crea el archivo de reglas a partir de adapters/_template.md.

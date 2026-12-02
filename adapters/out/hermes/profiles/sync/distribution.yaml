@@ -1,0 +1,5 @@
+name: sync
+version: 1.0.0
+description: "Designs data synchronization and consistency, retries, conflict handling, idempotency, queue semantics and recovery flows, including offline-first as one mode."
+author: "Softlab"
+license: "MIT"

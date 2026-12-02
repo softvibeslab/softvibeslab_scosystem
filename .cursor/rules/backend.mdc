@@ -1,0 +1,19 @@
+---
+description: Contexto de capa backend del Softlab (API/servicios; cualquier runtime).
+globs: ["**/Api/**", "**/Application/**", "**/Infrastructure/**", "**/Controllers/**", "**/*Controller.*", "**/app/api/**", "**/routers/**", "**/handlers/**", "**/src/main/**"]
+alwaysApply: false
+---
+
+# Capa backend (auto-attach por ruta)
+
+Estas en la capa **backend**. El marco es agnostico; tu stack esta en el perfil local.
+
+Antes de implementar:
+
+- Contrato y gates: `layer-packs/backend/QUICKSTART.md`, `LAYER_PROFILE.yml`.
+- Lee `runtime.backend` en `team-bootstrap/project-profile.local.yml` (lista = poliglota por servicio).
+- Guia opcional por tecnologia: `examples/stack-guides/` (la que coincida con tu `runtime.backend`).
+- CP2/OpenAPI es la frontera; no inventes endpoints ni modelos.
+
+Gates: contrato versionado, pruebas de integracion, logs sin PII, idempotencia si aplica, TRUST 5.
+Agente: `backend-api-expert`.

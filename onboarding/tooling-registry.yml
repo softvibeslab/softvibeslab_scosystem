@@ -1,0 +1,100 @@
+# Registro canonico de areas e IDEs/agentes del onboarding.
+# FUENTE UNICA. OPEN_ME_FIRST.html, install/start-onboarding.* y onboarding/area-ide-matrix.md
+# deben reflejar estas listas. Al agregar un area, IDE o agente, edita AQUI primero y
+# sincroniza esos consumidores (no hay build step; mantenerlos en sync es la regla).
+
+areas:
+  - id: product
+    label: Producto
+    read_first: [core/feature-lifecycle.md, templates/spec-template.md]
+    agents: [product-manager, hermes-feature-orchestrator]
+  - id: backend
+    label: Backend
+    read_first: [layer-packs/backend/QUICKSTART.md]
+    agents: [backend-api-expert, data-schema-expert]
+  - id: frontend
+    label: Frontend
+    read_first: [layer-packs/frontend/QUICKSTART.md]
+    agents: [frontend-ui-specialist, qa-test-strategist]
+  - id: android
+    label: Android
+    read_first: [layer-packs/android/QUICKSTART.md]
+    agents: [mobile-architect, android-architect, sync]
+  - id: ios
+    label: iOS
+    read_first: [layer-packs/ios/QUICKSTART.md]
+    agents: [mobile-architect, sync, security]
+  - id: maui
+    label: MAUI
+    read_first: [layer-packs/maui/QUICKSTART.md]
+    agents: [mobile-architect, maui-app-specialist]
+  - id: qa
+    label: QA
+    read_first: [core/trust5-checklist.md]
+    agents: [qa-test-strategist]
+  - id: security
+    label: Seguridad
+    read_first: [agents-neutral/security.md]
+    agents: [security]
+  - id: devops
+    label: DevOps
+    read_first: [layer-packs/infra/QUICKSTART.md, INSTALL_ECOSYSTEM.md]
+    agents: [devops-release]
+  - id: data
+    label: Datos
+    read_first: [layer-packs/data/QUICKSTART.md]
+    agents: [data-schema-expert, sync]
+  - id: tech-writer
+    label: Documentacion tecnica
+    read_first: [docs/how-to-start-a-feature.md]
+    agents: [tech-writer, hermes-feature-orchestrator]
+  - id: leadership
+    label: Liderazgo tecnico
+    read_first: [core/governance.md, core/raci.md]
+    agents: [hermes-orchestrator, solution-architect]
+
+# Las capas no son fijas: ver layer-packs/README.md y team-bootstrap/project-profile.yml.
+
+ides:
+  - id: cursor
+    label: Cursor
+    rules: [.cursorrules, .cursor/rules/softlab.mdc]
+  - id: antigravity
+    label: Antigravity
+  - id: vscode
+    label: VS Code
+    note: Usa el adaptador del agente instalado (Copilot, Continue, Cline, etc.).
+  - id: android-studio
+    label: Android Studio
+  - id: visual-studio
+    label: Visual Studio
+  - id: jetbrains
+    label: JetBrains
+  - id: claude-code
+    label: Claude Code
+    rules: [CLAUDE.md]
+  - id: github-copilot
+    label: GitHub Copilot
+    rules: [.github/copilot-instructions.md]
+  - id: gemini-cli
+    label: Gemini CLI
+    rules: [GEMINI.md]
+  - id: windsurf
+    label: Windsurf
+    rules: [.windsurfrules]
+  - id: cline
+    label: Cline
+    rules: [.clinerules]
+  - id: continue
+    label: Continue
+    rules: [.continue/rules/softlab.md]
+  - id: aider
+    label: Aider
+    rules: [.aider.conf.yml]
+  - id: other
+    label: Otro
+    note: Pega prompts/neutral-agent-contract.md (paste-anywhere) y apunta a AGENTS.md.
+
+# Para una IA/IDE nuevo (Zed, Trae, Amazon Q, Continue, Cline, Aider, Tabnine...):
+# 1) crea su adaptador desde adapters/_template.md, 2) registralo en adapters/registry.yml,
+# 3) anadelo aqui y sincroniza OPEN_ME_FIRST.html, start-onboarding.* y area-ide-matrix.md.

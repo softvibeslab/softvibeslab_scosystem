@@ -1,0 +1,5 @@
+name: data-schema-expert
+version: 1.0.0
+description: "Reviews data schemas, local persistence contracts, migration risk and traceability between business fields and storage."
+author: "Softlab"
+license: "MIT"

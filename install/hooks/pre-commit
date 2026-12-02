@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Pre-commit hook del Softlab.
+# Gate multi-herramienta: aplica sin importar que IDE/agente hizo el cambio.
+#   1. Neutralidad del paquete (sin fuentes crudas ni terminos bloqueados).
+#   2. Gobierno del ecosistema (core, plantillas, ciclo de vida).
+#   3. Adapters sincronizados con la fuente neutral (anti-drift).
+# Instalar con: ./install/install-hooks.sh  (o .ps1 en Windows)
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+
+# En un repo de producto el paquete vive en .softlab/; standalone, en la raiz.
+if [ -d "$ROOT_DIR/.softlab/install" ]; then
+  BASE="$ROOT_DIR/.softlab"
+else
+  BASE="$ROOT_DIR"
+fi
+
+# En Windows el verificador PowerShell es mucho mas rapido que el bash puro.
+PS=0
+command -v powershell.exe > /dev/null 2>&1 && PS=1
+
+echo "[pre-commit] 1/3 Verificando paquete neutral..."
+if [ "$PS" -eq 1 ]; then
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$BASE/install/verify-neutral-package.ps1" -RootDir "$BASE"
+else
+  bash "$BASE/install/verify-neutral-package.sh" "$BASE"
+fi
+
+echo "[pre-commit] 2/3 Verificando gobierno del ecosistema..."
+if [ "$PS" -eq 1 ]; then
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$BASE/install/verify-governance.ps1" -RootDir "$BASE"
+else
+  bash "$BASE/install/verify-governance.sh" "$BASE"
+fi
+
+echo "[pre-commit] 3/3 Verificando adapters sincronizados (anti-drift)..."
+if [ "$PS" -eq 1 ]; then
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$BASE/install/build-adapters.ps1" -Check
+else
+  bash "$BASE/install/build-adapters.sh" --check
+fi
+if [ -f "$BASE/install/build-hermes-profiles.sh" ]; then
+  if [ "$PS" -eq 1 ]; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$BASE/install/build-hermes-profiles.ps1" -Check
+  else
+    bash "$BASE/install/build-hermes-profiles.sh" --check
+  fi
+fi
+
+echo "[pre-commit] OK: los 3 gates pasaron."

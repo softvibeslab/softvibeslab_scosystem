@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Softlab - Flujo de entrega</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #071b4d;
+      --muted: #51627a;
+      --line: #d8e2f1;
+      --panel: #ffffff;
+      --soft: #f6f9fd;
+      --blue: #1b66d8;
+      --teal: #1aa3a3;
+      --green: #2f9e44;
+      --yellow: #c58b00;
+      --red: #d62839;
+      --violet: #6f42c1;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+      color: var(--ink);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 34px clamp(18px, 4vw, 58px);
+    }
+
+    header {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 1040px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 23px);
+      line-height: 1.45;
+    }
+
+    .approval {
+      display: grid;
+      grid-template-columns: minmax(180px, 260px) 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 26px 0 28px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px rgba(19, 53, 100, 0.08);
+    }
+
+    .approval strong {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .checkpoint {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      min-height: 72px;
+    }
+
+    .checkpoint:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: calc(50% + 24px);
+      top: 18px;
+      width: calc(100% - 48px);
+      border-top: 2px dashed #9ab8da;
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      margin-left: -7px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d6ecff, #ffe3b5);
+    }
+
+    .avatar:first-child { margin-left: 0; }
+    .check {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(47, 158, 68, 0.22);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      min-height: 250px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 10px 26px rgba(19, 53, 100, 0.07);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .stage:hover,
+    .stage.active {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 16px 34px rgba(27, 102, 216, 0.14);
+    }
+
+    .stage:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-weight: 800;
+      transform: translateY(-50%);
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      background: var(--blue);
+    }
+
+    .stage:nth-child(2) .num { background: var(--teal); }
+    .stage:nth-child(3) .num { background: #0097a7; }
+    .stage:nth-child(4) .num { background: #168a57; }
+    .stage:nth-child(5) .num { background: #6fac34; }
+    .stage:nth-child(6) .num { background: #5f9c1a; }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #edf6ff;
+      color: var(--blue);
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(23px, 2.2vw, 34px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .stage p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .toolbelt {
+      display: grid;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .tools,
+    .detail {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 26px rgba(19, 53, 100, 0.07);
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .tool {
+      padding: 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .tool:last-child { border-right: 0; }
+    .tool b { display: block; margin-bottom: 6px; font-size: 20px; }
+    .tool span { color: var(--muted); line-height: 1.4; }
+
+    .detail {
+      padding: 22px;
+    }
+
+    .detail h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .detail ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1100px) {
+      .flow { grid-template-columns: repeat(3, 1fr); }
+      .stage:nth-child(3)::after { display: none; }
+      .rail { grid-template-columns: repeat(3, 1fr); }
+      .toolbelt { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .approval { grid-template-columns: 1fr; }
+      .flow,
+      .tools,
+      .rail { grid-template-columns: 1fr; }
+      .stage::after,
+      .checkpoint::after { display: none !important; }
+      .tool { border-right: 0; border-bottom: 1px solid var(--line); }
+      .tool:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Softlab: de idea a entrega aprobada</h1>
+      <p class="subtitle">Flujo neutral para convertir entradas dispersas en requisitos, diseño, validación y entrega con evidencia por cada punto de control.</p>
+    </header>
+
+    <section class="approval" aria-label="Visto bueno del equipo">
+      <div>
+        <strong>Visto bueno del equipo</strong>
+        <span>Aprobaciones por punto de control, evidencia y responsables visibles.</span>
+      </div>
+      <div class="rail">
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+        <div class="checkpoint"><div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><span class="check">✓</span></div>
+      </div>
+    </section>
+
+    <section class="flow" aria-label="Flujo principal">
+      <article class="stage active" data-title="Entrada" data-items="Ticket o backlog del equipo|Texto de negocio y notas|Archivos, audio o reunión|Contexto de base de datos anonimizado">
+        <span class="num">1</span>
+        <span class="icon">IN</span>
+        <h2>Entrada</h2>
+        <p>Recibe contexto inicial, acuerdos, evidencias y preguntas del equipo.</p>
+      </article>
+      <article class="stage" data-title="IA guía" data-items="Ordena contexto|Detecta supuestos|Separa hechos de dudas|Propone preguntas de desbloqueo">
+        <span class="num">2</span>
+        <span class="icon">AI</span>
+        <h2>IA guía</h2>
+        <p>Organiza la conversación y deja claro lo que falta para construir.</p>
+      </article>
+      <article class="stage" data-title="Requerimiento" data-items="Problema y valor|Usuarios impactados|Reglas de negocio|Criterios de aceptación">
+        <span class="num">3</span>
+        <span class="icon">RQ</span>
+        <h2>Requerimiento</h2>
+        <p>Convierte la intención en una especificación verificable.</p>
+      </article>
+      <article class="stage" data-title="Diseño y plan" data-items="Arquitectura por capa|Tareas y responsables|Riesgos y dependencias|ADR si aplica">
+        <span class="num">4</span>
+        <span class="icon">PL</span>
+        <h2>Diseño y plan</h2>
+        <p>Aterriza solución, secuencia de trabajo y contrato entre áreas.</p>
+      </article>
+      <article class="stage" data-title="Validación" data-items="QA y regresión|Seguridad|Pruebas por capa|Evidencia y checklist TRUST 5">
+        <span class="num">5</span>
+        <span class="icon">QA</span>
+        <h2>Validación</h2>
+        <p>Verifica calidad, seguridad, datos y trazabilidad antes de liberar.</p>
+      </article>
+      <article class="stage" data-title="Entrega" data-items="Decisión documentada|Runbook actualizado|Memoria de sesión|Aprendizaje reutilizable">
+        <span class="num">6</span>
+        <span class="icon">OK</span>
+        <h2>Entrega</h2>
+        <p>Cierra con evidencia, decisión, memoria y aprendizaje compartido.</p>
+      </article>
+    </section>
+
+    <section class="toolbelt">
+      <div class="tools">
+        <div class="tool"><b>Perfil local</b><span>Tu stack por capa: runtime y comandos de verification.</span></div>
+        <div class="tool"><b>Plantillas SDD</b><span>CP0-CP5, ai-specs, ADR y threat model.</span></div>
+        <div class="tool"><b>Agentes IA</b><span>Roles y reglas por capa para tu copilot.</span></div>
+        <div class="tool"><b>Gates</b><span>verify-governance, quality gates y TRUST 5.</span></div>
+      </div>
+      <aside class="detail" aria-live="polite">
+        <h3 id="detailTitle">Entrada</h3>
+        <ul id="detailItems">
+          <li>Ticket o backlog del equipo</li>
+          <li>Texto de negocio y notas</li>
+          <li>Archivos, audio o reunión</li>
+          <li>Contexto de base de datos anonimizado</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const stages = document.querySelectorAll('.stage');
+    const title = document.getElementById('detailTitle');
+    const list = document.getElementById('detailItems');
+
+    stages.forEach((stage) => {
+      stage.addEventListener('click', () => {
+        stages.forEach((item) => item.classList.remove('active'));
+        stage.classList.add('active');
+        title.textContent = stage.dataset.title;
+        list.innerHTML = '';
+        stage.dataset.items.split('|').forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          list.appendChild(li);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

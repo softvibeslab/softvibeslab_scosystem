@@ -1,0 +1,5 @@
+name: backend-api-expert
+version: 1.0.0
+description: "Designs and reviews backend API contracts, error models, versioning, integration fixtures and observability."
+author: "Softlab"
+license: "MIT"

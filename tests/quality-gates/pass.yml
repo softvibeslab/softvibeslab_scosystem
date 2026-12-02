@@ -1,0 +1,18 @@
+verification:
+  required_tools_unix: "bash"
+  required_tools_windows: "pwsh"
+  build_cmd: "false"
+  build_cmd_unix: "true"
+  build_cmd_windows: 'pwsh -NoProfile -Command "exit 0"'
+  test_cmd: "false"
+  test_cmd_unix: "true"
+  test_cmd_windows: 'pwsh -NoProfile -Command "exit 0"'
+  lint_cmd: ""
+  secret_scan_cmd: ""
+  openapi: ""
+
+backend_verification:
+  build_cmd_unix: "true"
+  build_cmd_windows: 'pwsh -NoProfile -Command "exit 0"'
+  test_cmd_unix: "true"
+  test_cmd_windows: 'pwsh -NoProfile -Command "exit 0"'

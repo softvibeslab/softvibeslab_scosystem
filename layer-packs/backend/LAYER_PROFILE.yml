@@ -1,0 +1,30 @@
+layer: backend
+runtime: api-services
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - backend-api-expert
+  - data-schema-expert
+  - sync
+  - qa-test-strategist
+  - security
+required_contracts:
+  - api_contract
+  - error_model
+  - data_schema
+  - integration_fixture
+required_gates:
+  - versioned_contract
+  - integration_tests
+  - safe_logs
+  - idempotency_review
+  - trust5
+database_context:
+  mode: curated_or_anonymized
+  direct_database_access: true
+  raw_sources_allowed: false
+outputs:
+  - api_contract
+  - error_model
+  - integration_fixtures
+  - nfr_latency_availability
+  - test_evidence

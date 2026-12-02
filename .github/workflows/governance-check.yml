@@ -1,0 +1,138 @@
+name: governance-check
+
+# Gate automatizado del Softlab.
+# Verifica neutralidad, gobierno, anti-drift y quality gates en Unix y Windows.
+# No requiere secretos ni dependencias externas.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-unix:
+    name: Verify Bash (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify neutral package
+        shell: bash
+        run: |
+          chmod +x install/verify-neutral-package.sh
+          ./install/verify-neutral-package.sh "$GITHUB_WORKSPACE"
+
+      - name: Verify governance scaffolding
+        shell: bash
+        run: |
+          chmod +x install/verify-governance.sh
+          ./install/verify-governance.sh "$GITHUB_WORKSPACE"
+
+      - name: Verify generated adapters
+        shell: bash
+        run: ./install/build-adapters.sh --check
+
+      - name: Verify generated Hermes profiles
+        shell: bash
+        run: ./install/build-hermes-profiles.sh --check
+
+      - name: Run Bash quality-gate regressions
+        shell: bash
+        run: bash tests/quality-gates/test-run-quality-gates.sh
+
+      - name: Run Bash installation regressions
+        shell: bash
+        run: bash tests/install/test-install-into-project.sh
+
+      - name: Run lanes, TDD and multi-tool adapter regressions
+        shell: bash
+        run: bash tests/workflow/test-lanes-tdd.sh
+
+      - name: Run story-ready gate regressions
+        shell: bash
+        run: bash tests/workflow/test-story-ready.sh
+
+      - name: Run Hermes integration regressions (mock, no network)
+        shell: bash
+        run: bash tests/hermes/test-hermes.sh
+
+      - name: Run Claude Code hook regressions (bash+perl and PowerShell)
+        shell: bash
+        run: bash tests/hooks/test-claude-hooks.sh
+
+      - name: Run harness regressions
+        shell: bash
+        run: bash tests/harness/test-harness.sh
+
+      - name: Spec gate reminder
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          echo "Recordatorio: iniciativas > 2 dias requieren SPEC aprobada y TRUST 5."
+          echo "Completa el pull_request_template.md antes de aprobar."
+
+  verify-windows:
+    name: Verify PowerShell (windows-latest)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify neutral package
+        shell: pwsh
+        run: |
+          & ./install/verify-neutral-package.ps1 -RootDir $env:GITHUB_WORKSPACE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify governance scaffolding
+        shell: pwsh
+        run: |
+          & ./install/verify-governance.ps1 -RootDir $env:GITHUB_WORKSPACE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify generated adapters
+        shell: pwsh
+        run: |
+          & ./install/build-adapters.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify generated Hermes profiles
+        shell: pwsh
+        run: |
+          & ./install/build-hermes-profiles.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run PowerShell quality-gate regressions
+        shell: pwsh
+        run: |
+          & ./tests/quality-gates/test-run-quality-gates.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run PowerShell installation regressions
+        shell: pwsh
+        run: |
+          & ./tests/install/test-install-into-project.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run Claude Code hook regressions (Git Bash -> PowerShell)
+        shell: bash
+        run: bash tests/hooks/test-claude-hooks.sh
+
+      - name: Run harness regressions (Git Bash + PowerShell)
+        shell: bash
+        run: bash tests/harness/test-harness.sh
+
+      - name: Run story-ready gate regressions (Git Bash + PowerShell)
+        shell: bash
+        run: bash tests/workflow/test-story-ready.sh
+
+      - name: Run Hermes integration regressions (mock, no network)
+        shell: bash
+        run: bash tests/hermes/test-hermes.sh

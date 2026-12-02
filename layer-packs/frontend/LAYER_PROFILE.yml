@@ -1,0 +1,28 @@
+layer: frontend
+runtime: web-ui
+pattern: entrada -> ia_guia -> requerimiento -> diseno_plan -> validacion -> entrega
+primary_agents:
+  - frontend-ui-specialist
+  - qa-test-strategist
+  - security
+  - tech-writer
+required_contracts:
+  - ui_state_matrix
+  - api_consumption_contract
+  - accessibility_notes
+  - error_empty_loading_states
+required_gates:
+  - component_tests
+  - accessibility_basic
+  - client_security
+  - contract_match
+  - trust5
+database_context:
+  mode: payload_only
+  direct_database_access: false
+  raw_sources_allowed: false
+outputs:
+  - ui_state_matrix
+  - component_map
+  - accessibility_evidence
+  - component_or_e2e_tests

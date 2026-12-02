@@ -1,0 +1,18 @@
+---
+description: Contexto de capa iOS nativa del Softlab (Swift/SwiftUI u otro runtime ios).
+globs: ["**/ios/**", "**/*.swift", "**/Sources/**", "**/*.xcodeproj/**"]
+alwaysApply: false
+---
+
+# Capa iOS (auto-attach por ruta)
+
+Estas en la capa **ios**.
+
+Antes de implementar:
+
+- Gates: `layer-packs/ios/QUICKSTART.md`, `LAYER_PROFILE.yml`.
+- Lee `runtime.ios` en `team-bootstrap/project-profile.local.yml` (p. ej. `swift-swiftui`).
+- Contrato API (CP2) como frontera; Keychain/storage segun spec.
+
+Gates: arquitectura clara, pruebas, storage seguro, TRUST 5.
+Agentes: `mobile-architect`.
